@@ -40,6 +40,16 @@ def carregar_config():
         CONFIG["auto_jogo"] = dados["auto_jogo"]
     if isinstance(dados.get("avisar_atualizacao"), bool):
         CONFIG["avisar_atualizacao"] = dados["avisar_atualizacao"]
+    # v10.1: aviso de temperatura, limpeza automática e histórico do teste de desempenho
+    if isinstance(dados.get("temp_aviso"), bool):
+        CONFIG["temp_aviso"] = dados["temp_aviso"]
+    la = dados.get("limpeza_auto")
+    if isinstance(la, dict):
+        CONFIG["limpeza_auto"] = {"ligada": la.get("ligada") is not False,
+                                  "ultima": la["ultima"] if isinstance(la.get("ultima"), (int, float)) else None,
+                                  "mb": la["mb"] if isinstance(la.get("mb"), (int, float)) else None}
+    if isinstance(dados.get("bench"), list):
+        CONFIG["bench"] = [b for b in dados["bench"] if isinstance(b, dict) and isinstance(b.get("nota"), int)][-8:]
     oa = dados.get("oc_antes")
     if isinstance(oa, dict) and all(isinstance(oa.get(k), int) and not isinstance(oa.get(k), bool) for k in ("core", "mem", "pot_mw")):
         CONFIG["oc_antes"] = {k: oa[k] for k in ("core", "mem", "pot_mw")}
@@ -195,20 +205,25 @@ try {
   $ni.add_DoubleClick({ Enviar 'abrir_janela' })
   $ni.ContextMenuStrip = $menu
   $ni.Visible = $true
-  $estado = @{ janela = $true; falhas = 0 }
+  $estado = @{ janela = $true; falhas = 0; alerta = '' }
+  $cliente = New-Object System.Net.WebClient
+  $cliente.Proxy = $null
   $relogio = New-Object System.Windows.Forms.Timer
-  $relogio.Interval = 2000
+  $relogio.Interval = 5000   # v10.1: a cada 5 s (antes 2 s) e sempre com o mesmo cliente: quase não gasta nada
   $relogio.add_Tick({
     try {
-      $c = New-Object System.Net.WebClient
-      $c.Proxy = $null
-      $j = $c.DownloadString($env:T_PING) | ConvertFrom-Json
+      $j = $cliente.DownloadString($env:T_PING) | ConvertFrom-Json
       $estado.falhas = 0
       if (-not $j.bg) { $ni.Visible = $false; [System.Windows.Forms.Application]::Exit(); return }
       if ($estado.janela -and -not $j.janela) {
         $ni.ShowBalloonTip(4000, 'Th Boost', 'Continua rodando em segundo plano. Clique duas vezes no ícone para abrir.', [System.Windows.Forms.ToolTipIcon]::Info)
       }
       $estado.janela = [bool]$j.janela
+      $al = [string]$j.alerta
+      if ($al -and $al -ne $estado.alerta -and -not $j.janela) {
+        $ni.ShowBalloonTip(8000, 'Th Boost - temperatura alta', $al, [System.Windows.Forms.ToolTipIcon]::Warning)
+      }
+      $estado.alerta = $al
     } catch {
       $estado.falhas = $estado.falhas + 1
       if ($estado.falhas -ge 3) { $ni.Visible = $false; [System.Windows.Forms.Application]::Exit() }
@@ -276,7 +291,7 @@ def _rodar_ps(roteiro, prefixo, extra_env, oculto=True):
         return None
 
 
-VERSAO = "v10.0"
+VERSAO = "v10.1"
 PORTA = 0
 TOKEN = secrets.token_urlsafe(24)
 TRAVA = threading.Lock()
@@ -290,7 +305,8 @@ def _contar_processos():
 
 
 class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, FerramentasMixin, MemoriaMixin, CpuMixin,
-             OverclockMixin, CpuPerfilMixin, MouseIdMixin, AtualizaMixin, AutotesteMixin, OverlayMixin, GraficoMixin):
+             OverclockMixin, CpuPerfilMixin, MouseIdMixin, AtualizaMixin, AutotesteMixin, OverlayMixin, GraficoMixin,
+             ExtrasMixin):
     """Guarda tudo o que a interface mostra e executa as ações pedidas por ela."""
 
     def __init__(self):
@@ -337,6 +353,7 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         self.oc_iniciar_estado()
         self.atu_iniciar_estado()
         self.at_iniciar_estado()
+        self.extras_iniciar_estado()
         threading.Thread(target=self._retomar_depois, daemon=True).start()
 
     def _retomar_depois(self):
@@ -561,6 +578,8 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
             "hist": hist, "serie": {k: list(v) for k, v in self.serie.items()},
             "aj": self.aj, "mouse_vel": self.mouse_vel,
             "segundo_plano": CONFIG["segundo_plano"], "freios": self.freios(),
+            "temp_alerta": self.temp_alerta, "temp_aviso": CONFIG.get("temp_aviso", True),
+            "limpeza_auto": self.limpeza_auto_estado(), "bench": self.bench_snapshot(),
             "atu": self.atu_snapshot(), "at": self.at_snapshot(),
         })
         return a
@@ -759,15 +778,15 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
     def _ot_freios(self, ctx=None):
         partes = []
         nivel = (CONFIG.get("cpu_perfil") or {}).get("nivel")
-        if nivel in ("fresco", "gelado"):
-            if e_admin():
-                self.t_cpu_perfil_definir("padrao")
+        if nivel in ("fresco", "gelado"):  # v10.1: funciona sem Administrador (plano de energia)
+            texto = self.t_cpu_perfil_definir("padrao")
+            if (CONFIG.get("cpu_perfil") or {}).get("nivel") in ("fresco", "gelado"):
+                partes.append(texto)  # o Windows recusou: mostra o motivo
+            else:
                 partes.append(f"Perfil “{NOMES_CPU[nivel]}” desligado: o processador voltou a usar 100% e o turbo.")
                 conserto = corrigir_plano_notebook()  # os valores "de antes" podem ser os do plano antigo que esquentava
                 if conserto:
                     partes.append(conserto)
-            else:
-                partes.append(f"O perfil “{NOMES_CPU[nivel]}” limita o processador; abra como Administrador para tirar.")
         ligado, pct = self._cpu_cfg()
         if ligado and pct < 40:
             self.t_cpu_definir(False, pct)
@@ -916,6 +935,21 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         nome = dados.get("acao")
         if nome == "otimizar_tudo":
             self.otimizar()
+        elif nome == "reabrir_admin":  # v10.1: botão "Abrir como Administrador"
+            self.em_fundo(self.reabrir_como_admin, lambda r: r and self.msg(r))
+        elif nome == "bench":  # v10.1: teste de desempenho
+            self.bench_iniciar()
+        elif nome == "limpeza_auto":
+            self.limpeza_auto_definir(dados.get("ligar"))
+        elif nome == "temp_aviso":
+            ligar = dados.get("ligar")
+            if not isinstance(ligar, bool):
+                raise ValueError("pedido inválido")
+            CONFIG["temp_aviso"] = ligar
+            salvar_config()
+            if not ligar:
+                self.temp_alerta = None
+            self.msg("Aviso de temperatura ligado." if ligar else "Aviso de temperatura desligado.")
         elif nome == "tirar_freios":  # v10: botão do aviso "freios ligados"
             self.msg("Tirando os freios do processador...")
             self.em_fundo(self._ot_freios)
@@ -1266,7 +1300,8 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         """Resposta curta para a bandeja e para quem abre o programa de novo."""
         return {"ok": True, "pid": os.getpid(), "bg": CONFIG["segundo_plano"] and not self.saindo,
                 "janela": CLIENTES["abertos"] > 0, "aberturas": self.aberturas, "ocioso": self.ocioso,
-                "bandeja": bool(self.bandeja and self.bandeja.poll() is None)}
+                "bandeja": bool(self.bandeja and self.bandeja.poll() is None),
+                "alerta": (self.temp_alerta or {}).get("curto", "")}  # v10.1: balão no ícone perto do relógio
 
     def reabrir_janela(self):
         """Pedido de quem abriu o Th Boost de novo (ou do ícone da bandeja)."""
@@ -1290,6 +1325,33 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         base = f"http://127.0.0.1:{PORTA}"
         self.bandeja = _rodar_ps(PS_BANDEJA, "bandeja", {"T_ICONE": icone, "T_URL": f"{base}/api/acao?k={TOKEN}",
                                                          "T_PING": f"{base}/api/ping?k={TOKEN}"})
+
+    def reabrir_como_admin(self):
+        """v10.1: botão "Abrir como Administrador". O Windows mostra a pergunta de sempre (UAC); com "Sim", abre um Th Boost
+        novo já com permissão (na mesma porta: a janela se recarrega sozinha) e este fecha. Com "Não", nada muda.
+        Nenhum programa pode pular essa pergunta: é a proteção do próprio Windows."""
+        if not IS_WIN:
+            return "Disponível só no Windows."
+        if e_admin():
+            return "O Th Boost já está como Administrador."
+        if getattr(sys, "frozen", False):
+            exe, params = sys.executable, "--reinicio"
+        else:
+            exe = sys.executable
+            janela = os.path.join(os.path.dirname(exe), "pythonw.exe")  # sem a janela preta do console
+            if os.path.isfile(janela):
+                exe = janela
+            params = f'"{os.path.abspath(__file__)}" --reinicio'
+        sh = ctypes.windll.shell32
+        sh.ShellExecuteW.restype = ctypes.c_void_p
+        sh.ShellExecuteW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_wchar_p,
+                                     ctypes.c_wchar_p, ctypes.c_int]
+        r = sh.ShellExecuteW(None, "runas", exe, params, pasta_do_programa(), 1)  # espera a resposta da pergunta
+        if (r or 0) <= 32:
+            return "O Windows não deu a permissão (a pergunta foi respondida com Não). O Th Boost continua como estava."
+        self.msg("Reabrindo como Administrador...")
+        threading.Thread(target=lambda: (time.sleep(1.0), self.encerrar()), daemon=True).start()
+        return ""
 
     def encerrar(self):
         """Devolve as prioridades ao normal, para o FPS e sai."""

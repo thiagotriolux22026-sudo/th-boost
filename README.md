@@ -1,14 +1,22 @@
 # Th Boost
 
-Painel de otimização e monitoramento para Windows (preto e azul, ou a cor que você escolher). Versão atual: **v10.0**.
+Painel de otimização e monitoramento para Windows (preto e azul, ou a cor que você escolher). Versão atual: **v10.1**.
 
 ## Como baixar (em qualquer computador, sem login)
 
 1. Clique neste link para baixar o ZIP pronto:
-   **[⬇ Baixar o Th Boost v10.0](https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v10.0.zip)**
-   (endereço: https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v10.0.zip)
-2. Clique com o botão direito no arquivo baixado e escolha **Extrair para "Th-Boost-v10.0\"**.
+   **[⬇ Baixar o Th Boost v10.1](https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v10.1.zip)**
+   (endereço: https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v10.1.zip)
+2. Clique com o botão direito no arquivo baixado e escolha **Extrair para "Th-Boost-v10.1\"**.
 3. Abra a pasta e leia o **LEIAME.txt** (ele explica tudo com calma).
+
+## Novidades da v10.1
+
+- **Teste de desempenho** (página nova): mede de verdade o processador (1 núcleo e todos), a memória, o disco e o tempo de resposta do Windows em ~15 s, sem mudar nada. Dá uma nota (1000 = PC gamer médio atual) e compara com o teste anterior: faça antes e depois de otimizar para ver o ganho real. Cada parte é medida 3 vezes e fica a melhor.
+- **Aviso de temperatura:** processador acima de 92°C ou placa de vídeo acima de 88°C mostram um aviso vermelho com dicas (e um balão perto do relógio, em segundo plano).
+- **Limpeza automática semanal:** com o PC parado e sem jogo aberto, apaga sozinho temporários e lixo do Windows uma vez por semana. Dá para desligar em Configurações.
+- **Segundo plano mais leve:** o ícone perto do relógio consulta o programa a cada 5 s (antes 2 s).
+- **Menos "precisa de Administrador":** Processador, Resfriamento e suspensão do USB funcionam para qualquer pessoa. O que o Windows exige de verdade ganhou o botão **Abrir como Administrador** (o Windows pergunta, você clica em Sim e o Th Boost reabre sozinho com tudo liberado).
 
 ## Novidades da v10.0 — a versão que otimiza de verdade
 

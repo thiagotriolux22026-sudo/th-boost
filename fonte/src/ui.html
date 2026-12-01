@@ -1100,6 +1100,31 @@ html:not(.leve) .freio .fi{animation:freioPulso 2.2s ease-in-out infinite}
 @keyframes freioEntra{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes freioPulso{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
 @media (max-width:760px){.freio{grid-template-columns:auto 1fr}.freio .bt{grid-column:1/-1}}
+.adm-bt{min-height:32px;padding:0 14px;margin:6px 0 0 6px;font-size:12.5px;vertical-align:middle}
+/* v10.1: aviso de temperatura (vermelho) */
+.freio.quente{border-color:rgba(239,68,68,.6);background:radial-gradient(420px 160px at 0% 0%,rgba(239,68,68,.24),transparent 70%),linear-gradient(180deg,#1f0b0b,#130606);box-shadow:0 18px 40px -26px rgba(239,68,68,.85)}
+.freio.quente .fi{background:rgba(239,68,68,.16);color:#f87171}.freio.quente b{color:#fecaca}.freio.quente ul{color:#f3c4c4}
+.freio.quente .bt.p{background:linear-gradient(135deg,#ef4444,#dc2626 60%,#991b1b);box-shadow:0 14px 30px -12px rgba(239,68,68,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+/* v10.1: teste de desempenho */
+.bn-hero{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;margin-bottom:16px;padding:26px 30px}
+.bn-anel{position:relative;width:170px;height:170px}.bn-anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.bn-tr{fill:none;stroke:#1a212b;stroke-width:11}.bn-vl{fill:none;stroke:var(--r);stroke-width:11;stroke-linecap:round;transition:stroke-dasharray 1.2s var(--ease);filter:drop-shadow(0 0 8px rgba(51,137,250,.6))}
+.bn-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.bn-num b{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.bn-num small{color:var(--m);letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-top:4px}
+.bn-tx h2{margin:0 0 6px;font-size:22px}.bn-tx p{margin:0;max-width:620px}.bn-ref{display:block;margin-top:12px;color:var(--m);font-size:11.5px}
+.bn-prog{height:8px;border-radius:99px;background:#141a22;margin-top:14px;overflow:hidden;max-width:460px}.bn-prog i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--r2),var(--r3));transition:width .6s var(--ease)}
+html:not(.leve) .bn-prog i{background-size:200% 100%;animation:bnCorre 1.2s linear infinite;background-image:linear-gradient(90deg,var(--r2),var(--r3),var(--r2))}
+@keyframes bnCorre{to{background-position:-200% 0}}
+.bn-dif{font-weight:700;font-size:13px;color:var(--m)}.bn-dif.sobe,.bn-p em.sobe{color:#4ade80}.bn-dif.desce,.bn-p em.desce{color:#f87171}
+.bn-partes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:16px}
+.bn-p{padding:16px 18px}.bn-pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.bn-pt b{font-size:13.5px}
+.bn-pv{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.bn-pv em{font-style:normal;font-size:12px;margin-left:4px}
+.bn-p small{display:block;margin-top:9px;color:var(--m);font-size:11.5px;line-height:1.45}
+.bn-tr2{height:7px;border-radius:99px;background:#141a22;overflow:hidden}.bn-tr2 i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--r2),var(--r3))}
+html:not(.leve) .bn-tr2 i{animation:bnEnche 1s var(--ease) both}@keyframes bnEnche{from{width:0}}
+.bn-hist{display:grid;gap:8px}.bn-hi{display:grid;grid-template-columns:130px 1fr 54px;gap:14px;align-items:center;font-size:12.5px}.bn-hi time{color:var(--m)}.bn-hi b{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.bn-hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.bn-vl{transition:none}html:not(.leve) .bn-tr2 i,html:not(.leve) .bn-prog i{animation:none}}
+
 /* v10: números do resultado entram um a um */
 html:not(.leve) #otm.fim .ochip{animation:chipEntra .55s var(--ease) both}
 html:not(.leve) #otm.fim .ochip:nth-child(2){animation-delay:.08s}html:not(.leve) #otm.fim .ochip:nth-child(3){animation-delay:.16s}html:not(.leve) #otm.fim .ochip:nth-child(4){animation-delay:.24s}
@@ -1154,6 +1179,11 @@ html:not(.leve) #otm.fim .ochip:nth-child(2){animation-delay:.08s}html:not(.leve
 
       <!-- INÍCIO -->
       <section class="pg" id="p-inicio">
+        <div class="freio quente" id="quente" role="alert" hidden>
+          <span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg></span>
+          <div><b id="quenteT">Temperatura alta</b><ul id="quenteL"></ul></div>
+          <button class="bt p" data-ir="resfriamento"><span>Esfriar o PC</span></button>
+        </div>
         <div class="freio" id="freio" role="alert" hidden>
           <span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>
           <div><b>Seu processador está com o freio puxado</b><ul id="freioL"></ul></div>
@@ -1478,10 +1508,30 @@ html:not(.leve) #otm.fim .ochip:nth-child(2){animation-delay:.08s}html:not(.leve
 
       <!-- CONFIGURAÇÕES -->
       <section class="pg" id="p-cores"></section>
+      <!-- v10.1: TESTE DE DESEMPENHO -->
+      <section class="pg" id="p-teste">
+        <div class="cd led bn-hero" style="--i:0">
+          <div class="bn-anel"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="58" class="bn-tr"/><circle cx="70" cy="70" r="58" class="bn-vl" id="bnArco" pathLength="100" stroke-dasharray="0 100"/></svg><div class="bn-num"><b id="bnNota">--</b><small>nota</small></div></div>
+          <div class="bn-tx">
+            <h2>Quanto o seu PC aguenta de verdade</h2>
+            <p id="bnSub">Mede o processador (1 núcleo e todos), a memória, o disco e o tempo de resposta do Windows. Leva uns 15 segundos e não muda nada no PC. Faça antes e depois de otimizar para ver o ganho real.</p>
+            <div class="bn-prog" id="bnProg" hidden><i id="bnBar"></i></div>
+            <div class="linha" style="margin-top:14px;align-items:center;gap:14px"><button class="bt p grande" id="bnBt"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M10 2h4M12 2v3"/></svg><span>Fazer o teste</span></button><span class="bn-dif" id="bnDif"></span></div>
+            <small class="bn-ref">1000 = PC gamer médio atual. Diferenças de até 5% entre dois testes são variação normal. Feche jogos e programas pesados antes.</small>
+          </div>
+        </div>
+        <div class="grade bn-partes" id="bnPartes" style="--i:1"></div>
+        <div class="cd" style="--i:2"><h3>Testes anteriores</h3><div id="bnHist" class="bn-hist"><div class="vz" style="padding:18px"><span>Nenhum teste ainda.</span></div></div></div>
+      </section>
+
       <section class="pg" id="p-config">
         <div class="cd led bgc" style="--i:0">
           <div class="bgt"><span class="bgi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><div><h2>Deixar em segundo plano</h2><p>Ao fechar a janela, o Th Boost continua rodando escondido. O Modo Leve e as prioridades seguem ativos, então o PC fica otimizado enquanto você joga, e ele usa pouco processador e memória. Para abrir de novo, use o atalho ou o ícone perto do relógio.</p></div></div>
           <div class="bgs"><button class="sw" id="swBg" aria-label="Deixar em segundo plano" aria-pressed="false"><i></i></button><span class="st" id="stBg">DESLIGADO</span><small id="sbBg">Ao fechar a janela, encerra</small></div>
+        </div>
+        <div class="grade g2" style="margin-bottom:16px">
+          <div class="cd" style="--i:0"><h2>Limpeza automática semanal</h2><p>Uma vez por semana, com o PC parado há alguns minutos e sem jogo aberto, apaga sozinho os temporários e o lixo do Windows. Não mexe em ajustes nem no cache dos navegadores.</p><div class="bgs"><button class="sw" id="swLimp" aria-label="Limpeza automática semanal" aria-pressed="false"><i></i></button><span class="st" id="stLimp">--</span><small id="sbLimp"></small></div></div>
+          <div class="cd" style="--i:1"><h2>Aviso de temperatura</h2><p>Avisa quando o processador passa de 92°C ou a placa de vídeo de 88°C, com dicas do que fazer. Com o Th Boost em segundo plano, o aviso aparece perto do relógio.</p><div class="bgs"><button class="sw" id="swTemp" aria-label="Aviso de temperatura" aria-pressed="false"><i></i></button><span class="st" id="stTemp">--</span><small>A temperatura do processador precisa do Th Boost aberto como Administrador.</small></div></div>
         </div>
         <div class="grade g2">
           <div class="cd led modo-c" style="--i:0"><h2>Efeitos visuais</h2><p>Desligue para deixar o programa mais leve em computadores fracos. Tira as luzes que correm nas bordas, os brilhos e os desfoques.</p><div class="lin"><button class="sw" id="swFx" aria-label="Efeitos visuais"><i></i></button><span class="st" id="stFx">COMPLETOS</span></div></div>
@@ -1535,6 +1585,7 @@ const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 const IC={
  inicio:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  otimizacao:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ teste:'<circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M10 2h4M12 2v3"/>',
  cores:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
  jogos:'<path d="M7 6h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-2a5 5 0 0 1 5-5z"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r=".7"/><circle cx="18" cy="13" r=".7"/>',
  cpu:'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4M10.5 12h3"/>',
@@ -1570,7 +1621,7 @@ const IC={
  extremo:'<path d="M12 22c4.4 0 7-2.9 7-6.8 0-3.2-1.9-5.2-3.4-7C14.4 6.8 13.6 5 13.3 2c-3 1.9-5.3 5.2-5.3 8.8 0 .9.1 1.7.5 2.5-.9-.2-1.8-.9-2.2-2.3C4.7 12.2 5 14 5 15.2 5 19.1 7.6 22 12 22z"/>',traco:'<path d="M6 12h12"/>',teclado:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',resfriamento:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5"/><path d="M9.5 4.2 12 6.2l2.5-2M9.5 19.8l2.5-2 2.5 2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',play:'<path d="M7 4v16l13-8z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/>',overlay:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13v-2M10.5 13V8M14 13v-3.5M17.5 13V9.5M8.5 21h7M12 17v4"/>'
 };
 const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
-const PAGS=[['inicio','Início','Visão geral do seu computador, ao vivo','PRINCIPAL'],['dashboard','Dashboard','A nota do seu PC e o que fazer para melhorar'],['otimizacao','Otimizar tudo','Limpeza e ajustes rápidos em um clique'],['extremo','Otimização Extrema','Extrema ou Suprema: limpeza profunda e desempenho máximo'],['jogos','Jogos','Otimizar antes de jogar e ganhar FPS'],['overlay','FPS na tela','FPS, 1% baixo, CPU, GPU e temperaturas por cima do jogo'],
+const PAGS=[['inicio','Início','Visão geral do seu computador, ao vivo','PRINCIPAL'],['dashboard','Dashboard','A nota do seu PC e o que fazer para melhorar'],['teste','Teste de desempenho','Mede o PC de verdade e mostra quanto ele ganhou'],['otimizacao','Otimizar tudo','Limpeza e ajustes rápidos em um clique'],['extremo','Otimização Extrema','Extrema ou Suprema: limpeza profunda e desempenho máximo'],['jogos','Jogos','Otimizar antes de jogar e ganhar FPS'],['overlay','FPS na tela','FPS, 1% baixo, CPU, GPU e temperaturas por cima do jogo'],
  ['processos','Processos','Menos processos e serviços rodando no Windows','OTIMIZAÇÃO'],['memoria','Memória RAM','Velocidade e canal da memória, e como ativar o perfil XMP'],['cpu','Processador','Perfis de desempenho da CPU: turbo, núcleos e velocidade'],['resfriamento','Resfriamento','Esfrie o PC ou o notebook com uma barra: menos calor, menos ventoinha'],['windows','Windows','Ajustes que deixam o Windows mais leve para jogos'],['energia','Energia','Plano de energia e hibernação'],['gpu','GPU & NVIDIA','Overclock da placa de vídeo NVIDIA (0 a 150%)'],['mouse','Mouse & Precisão','Ponteiro e teclado para jogar'],
  ['servicos','Serviços','Serviços do Windows que podem ser desligados'],['inicializacao','Inicialização','Programas que abrem junto com o Windows'],['rede','Rede','Velocidade, DNS e conexão'],
  ['privacidade','Privacidade','Menos coleta de dados e menos anúncios'],['debloat','Debloat','Remover apps que vêm com o Windows'],
@@ -1763,13 +1814,33 @@ document.addEventListener('click',e=>{
   inp.onblur=()=>fim(true)}
  btn.onclick=editar})();
 $('#swBg').onclick=()=>acao('segundo_plano',{ligar:!$('#swBg').classList.contains('on')});
+/* v10.1 */
+$('#swLimp').onclick=()=>acao('limpeza_auto',{ligar:!$('#swLimp').classList.contains('on')});
+$('#swTemp').onclick=()=>acao('temp_aviso',{ligar:!$('#swTemp').classList.contains('on')});
+$('#bnBt').onclick=()=>{if(!$('#bnBt').disabled)acao('bench')};
+const BN_PARTES=[['cpu1','Processador · 1 núcleo','Jogos e programas do dia a dia'],['cpun','Processador · todos os núcleos','Programas pesados, compilar, renderizar'],['mem','Memória RAM','Velocidade da memória'],['disco','Disco','Abrir programas, carregar jogos'],['resp','Tempo de resposta','Engasgos no mouse e no jogo']];
+function bnMedida(k,m){if(!m)return '';const d=m.disco||{},r=m.resp||{},n=x=>String(x).replace('.',',');
+ return k==='cpu1'?n(m.cpu1)+' MB/s comprimidos':k==='cpun'?n(m.cpun)+' MB/s comprimidos':k==='mem'?n(m.mem)+' GB/s':k==='disco'?(d.seq?d.seq+' MB/s · '+d.iops+' gravações/s':'sem espaço para testar'):(n(r.media)+' ms de atraso · pior '+n(r.pior)+' ms')}
+function bnPct(a,b){return b?Math.round((a-b)/b*100):0}
+function benchMostra(b){if(!b)return;const h=b.historico||[],u=h[h.length-1],ant=h[h.length-2],rod=b.estado==='rodando';
+ $('#bnBt').disabled=rod;$('#bnBt').querySelector('span').textContent=rod?'Testando...':(u?'Testar de novo':'Fazer o teste');
+ $('#bnProg').hidden=!rod;$('#bnBar').style.width=Math.round((b.fracao||0)*100)+'%';
+ if(rod){$('#bnSub').textContent=b.fase||'Testando...'}else if(b.erro){$('#bnSub').textContent=b.erro}
+ const sg=JSON.stringify(h.map(x=>x.quando+x.nota))+rod;if($('#bnPartes').dataset.s===sg)return;$('#bnPartes').dataset.s=sg;
+ if(!u){$('#bnPartes').innerHTML='';return}
+ tween($('#bnNota'),u.nota,v=>String(Math.round(v)));$('#bnArco').setAttribute('stroke-dasharray',Math.min(100,u.nota/15).toFixed(1)+' 100');
+ if(!rod)$('#bnSub').textContent='Último teste: '+u.quando+'. '+(u.nota>=1000?'Acima de um PC gamer médio.':u.nota>=700?'Bom para jogos e uso do dia a dia.':'Abaixo de um PC gamer médio: otimizar e esfriar ajuda a tirar o máximo dele.');
+ const p=ant?bnPct(u.nota,ant.nota):null;$('#bnDif').className='bn-dif'+(p>5?' sobe':p<-5?' desce':'');$('#bnDif').textContent=p===null?'':(p>0?'+':'')+p+'% desde o teste anterior'+(Math.abs(p)<=5?' (igual)':'')+(u.seguido?' · feito logo depois de outro: no notebook o processador ainda estava quente. Para comparar, espere uns 3 minutos.':'');
+ $('#bnPartes').innerHTML=BN_PARTES.filter(x=>u.partes[x[0]]!=null).map((x,i)=>{const v=u.partes[x[0]],pa=ant&&ant.partes[x[0]]!=null?bnPct(v,ant.partes[x[0]]):null;
+  return `<div class="cd bn-p" style="--i:${i}"><div class="bn-pt"><b>${x[1]}</b><span class="bn-pv">${v}${pa!==null&&Math.abs(pa)>5?` <em class="${pa>0?'sobe':'desce'}">${pa>0?'+':''}${pa}%</em>`:''}</span></div><div class="bn-tr2"><i style="width:${Math.min(100,v/15)}%"></i></div><small>${x[2]} · ${bnMedida(x[0],u.medidas)}</small></div>`}).join('');
+ $('#bnHist').innerHTML=h.slice().reverse().map((x,i)=>`<div class="bn-hi"><time>${esc(x.quando)}</time><div class="bn-tr2"><i style="width:${Math.min(100,x.nota/15)}%"></i></div><b>${x.nota}</b></div>`).join('')}
 $('#atuSim').onclick=()=>{$('#atuSim').disabled=true;acao('atu_instalar').finally(()=>{$('#atuSim').disabled=false})};
 $('#atuNao').onclick=$('#atuX').onclick=()=>{const a=S&&S.atu;if(a&&a.nova){atuDepois=a.nova;try{sessionStorage.setItem('thboost-atu-depois',a.nova)}catch(e){}}$('#atuNot').hidden=true;toast('Tudo bem. O aviso volta quando você abrir o Th Boost de novo (ou em Configurações › Atualizações).')};
 $('#swAtu').onclick=()=>acao('atu_avisar',{ligar:!$('#swAtu').classList.contains('on')});
 $('#atRun').onclick=()=>acao('autoteste');$('#atCopy').onclick=atCopiar;$('#atuAgora').onclick=()=>{atuDepois='';try{sessionStorage.removeItem('thboost-atu-depois')}catch(e){}acao('atu_procurar')};$('#swLeve').onclick=()=>acao('leve');$('#swFps').onclick=()=>acao('fps');$('#swGr').onclick=()=>acao('grafico_leve',{on:!(S&&S.grafico&&S.grafico.ligado)});document.querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>acao('grafico_perfil',{perfil:b.dataset.grp}));$('#swFps2').onclick=()=>acao('fps');
 $('#rg').addEventListener('input',()=>rgTxt());
 $('#ocAp').onclick=()=>{const n=+$('#rg').value,oc=(S&&S.oc)||{};
- if(S&&!S.admin)return toast('O overclock precisa do Th Boost aberto como Administrador. Feche e abra pelo atalho da área de trabalho.');
+ if(S&&!S.admin)return abrirAdmin();
  const ir=()=>acao('oc_nivel',{nivel:n});
  if(n>100)confirmar('Overclock agressivo ('+n+'%)','Acima de 100% a placa esquenta bastante e pode travar o jogo ou o Windows se não aguentar. Nada fica gravado: reiniciar o PC volta ao padrão, e acima de '+(oc.limite_temp||88)+'°C o Th Boost desliga sozinho. Continuar?',ir);else ir()};
 $('#ocRe').onclick=()=>{$('#rg').value=0;rgTxt();acao('oc_zerar')};
@@ -1877,7 +1948,7 @@ function atualizar(s){
  const mx=s.hist.length?s.hist[0].id:0;
  if(ultMsg===null)ultMsg=mx;else if(mx>ultMsg){const nv=s.hist.filter(h=>h.id>ultMsg).reverse();nv.forEach(h=>toast(h.t));ultMsg=mx;aposMsg(nv)}
  /* barra lateral e topo */
- $('#ver').textContent='Th Boost '+s.versao;if(s.nome&&$('#olaN').textContent!==s.nome)$('#olaN').textContent=s.nome;$('#adm').classList.toggle('no',!s.admin);$('#admT').textContent=s.admin?'Administrador':'Sem administrador';$('#admS').textContent=s.admin?(s.usuario||''):'alguns ajustes não funcionam';
+ $('#ver').textContent='Th Boost '+s.versao;if(s.nome&&$('#olaN').textContent!==s.nome)$('#olaN').textContent=s.nome;$('#adm').classList.toggle('no',!s.admin);$('#admT').textContent=s.admin?'Administrador':'Sem administrador';$('#admS').textContent=s.admin?(s.usuario||''):'clique para liberar tudo';$('#adm').style.cursor=s.admin?'':'pointer';$('#adm').title=s.admin?'':'Abrir como Administrador';
  const modo=s.ext&&s.ext.ativo?[(s.ext.opcoes&&s.ext.opcoes.nivel==='suprema'?'SUPREMA ATIVA':'EXTREMO ATIVO'),'ext']:s.sessao?['EM SESSÃO DE JOGO','ext']:s.modo_fps?['FPS ON','ext']:s.modo_leve?['LEVE','leve']:['NORMAL',''];$('#modo').className='modo '+modo[1];$('#modoT').textContent=modo[0];
  /* otimização */
  const o0=s.otim,outro=s.pre.ativo?s.pre:['correcao','backup','espaco','processos'].map(k=>s.trab[k]).find(t=>t.ativo),o=s.ext&&s.ext.ativo?{ativo:true,fracao:s.ext.fracao,passo:s.ext.passo}:(outro?{ativo:true,fracao:outro.fracao,passo:outro.passo}:s.otim);$('#prog').classList.toggle('on',o.ativo||o.fracao>0&&o.fracao<1);$('#progB').style.width=(o.ativo?o.fracao*100:(o.fracao>=1?100:0))+'%';
@@ -1889,6 +1960,14 @@ function atualizar(s){
  {/* v10: aviso de freios (perfil Fresco/Gelado ou limite de CPU baixo esquecidos ligados) */
   const fr=s.freios||[],fb=$('#freio'),sg=JSON.stringify(fr);
   if(fb&&fb.dataset.s!==sg){fb.dataset.s=sg;fb.hidden=!fr.length;$('#freioL').innerHTML=fr.map(f=>`<li>${esc(f.texto)}</li>`).join('')}}
+ {/* v10.1: temperatura alta, interruptores e teste de desempenho */
+  const ta=s.temp_alerta,q=$('#quente'),sg=JSON.stringify(ta||0);
+  if(q&&q.dataset.s!==sg){const novo=ta&&!(q.dataset.s||'').startsWith('{');q.dataset.s=sg;q.hidden=!ta;
+   if(ta){$('#quenteT').textContent=ta.texto;$('#quenteL').innerHTML=(ta.dicas||[]).map(d=>`<li>${esc(d)}</li>`).join('');if(novo)toast('Temperatura alta: '+ta.curto)}}
+  const la=s.limpeza_auto||{},lv=la.ligada!==false;$('#swLimp').classList.toggle('on',lv);$('#swLimp').setAttribute('aria-pressed',lv);$('#stLimp').textContent=lv?'LIGADA':'DESLIGADA';$('#stLimp').classList.toggle('on',lv);
+  $('#sbLimp').textContent=la.ultima&&la.mb!=null?'Última limpeza: '+new Date(la.ultima*1000).toLocaleDateString('pt-BR')+' ('+fmtMB(la.mb)+')':'Ainda não rodou: conta uma semana a partir da primeira abertura.';
+  const tv=s.temp_aviso!==false;$('#swTemp').classList.toggle('on',tv);$('#swTemp').setAttribute('aria-pressed',tv);$('#stTemp').textContent=tv?'LIGADO':'DESLIGADO';$('#stTemp').classList.toggle('on',tv);
+  benchMostra(s.bench)}
  otmAtualiza(s);
  /* histórico */
  const hs=s.hist.map(h=>h.id).join(',');if($('#hist').dataset.s!==hs){$('#hist').dataset.s=hs;$('#hist').innerHTML=s.hist.length?s.hist.map(h=>`<div class="hi"><time>${h.h}</time><span>${esc(h.t)}</span></div>`).join(''):'<div class="vz" style="padding:24px"><span>Nenhuma ação ainda. Clique em um botão para começar.</span></div>'}
@@ -2417,7 +2496,7 @@ function pintarApps(){const ap=LST.apps,b=$('#lsApps');if(!ap)return;
  b.className='apg';
  b.innerHTML=ap.map(a=>`<label class="ap ${SELAPPS.has(a.nome)?'sel':''}"><input type="checkbox" data-app="${esc(a.nome)}" ${SELAPPS.has(a.nome)?'checked':''} ${CATWIN?'':'disabled'}><span class="ck">${ico('check')}</span><div><b>${esc(a.titulo)}</b><small>${esc(a.nome)}</small></div><span class="rk ${a.risco==='medio'?'medio">MÉDIO':'baixo">BAIXO'}</span></label>`).join('');
  const av=$('#av-debloat');if(!CATWIN){av.hidden=false;av.innerHTML=ico('info')+'<span>Só funciona no Windows. Aqui você vê apenas uma prévia.</span>'}
- else if(S&&!S.admin){av.hidden=false;av.innerHTML=ico('info')+'<span>Remover apps precisa de <b>Administrador</b>. Feche e abra o Th Boost pelo atalho da área de trabalho.</span>'}else if(LST.appsErro){av.hidden=false;av.innerHTML=ico('info')+'<span>'+esc(LST.appsErro)+'</span>'}else av.hidden=true}
+ else if(S&&!S.admin){av.hidden=false;av.innerHTML=ico('info')+'<span>Remover apps precisa de <b>Administrador</b>.'+NOADM+'</span>'}else if(LST.appsErro){av.hidden=false;av.innerHTML=ico('info')+'<span>'+esc(LST.appsErro)+'</span>'}else av.hidden=true}
 
 /* depois de uma ação, relê a lista da página aberta */
 let recTimer=null;
@@ -2536,7 +2615,7 @@ function pintarExtremo(s){
  if(e.reinicio>0){rein.hidden=false;rein.innerHTML=`${ico('info')}<span>O PC reinicia em ${e.reinicio} s.</span><button class="bt g" data-a="reiniciar_cancelar">Cancelar reinício</button>`}else rein.hidden=true;
  const av=$('#xAdm');
  if(!CATWIN){av.hidden=false;av.innerHTML=ico('info')+'<span>A Otimização Extrema só funciona no Windows. Aqui você vê apenas uma prévia.</span>'}
- else if(!s.admin){av.hidden=false;av.innerHTML=ico('info')+'<span>Você abriu o Th Boost <b>sem Administrador</b>. A Otimização fará só uma parte (limpeza e ajustes do seu usuário). Para o máximo, feche e abra pelo atalho da área de trabalho.</span>'}
+ else if(!s.admin){av.hidden=false;av.innerHTML=ico('info')+'<span>Você abriu o Th Boost <b>sem Administrador</b>. A Otimização fará só uma parte (limpeza e ajustes do seu usuário). '+NOADM+'</span>'}
  else av.hidden=true;
  if(X.segNivel!==nv){X.segNivel=nv;$('#xSeg').innerHTML=XSEG(nv)}
  if(fase==='idle'&&a.estado==='pronto'&&a.nivel!==X.nivel&&Date.now()-X.analisadoEm>4000){X.analisadoEm=Date.now();acao('extremo_analisar',{nivel:X.nivel})}
@@ -2698,7 +2777,10 @@ const semAdm=(id,txt)=>{const av=$('#'+id);if(!av)return;
  if(!CATWIN){av.hidden=false;av.innerHTML=ico('info')+'<span>Esta página só funciona no Windows. Aqui você vê apenas uma prévia.</span>'}
  else if(S&&!S.admin){av.hidden=false;av.innerHTML=ico('info')+'<span>'+txt+'</span>'}
  else av.hidden=true};
-const NOADM=' Feche e abra o Th Boost pelo atalho da área de trabalho para ter Administrador.';
+/* v10.1: em vez de "feche e abra pelo atalho", um botão que reabre com permissão (o Windows pergunta, a pessoa clica Sim) */
+const NOADM=' <button class="bt adm-bt" type="button" data-admin>Abrir como Administrador</button>';
+function abrirAdmin(){confirmar('Abrir como Administrador?','O Windows vai perguntar se o Th Boost pode fazer alterações. Clique em “Sim” e ele reabre sozinho, com tudo liberado. Se clicar em “Não”, nada muda.',()=>{acao('reabrir_admin');atuEspera()})}
+document.addEventListener('click',e=>{if(e.target.closest&&(e.target.closest('[data-admin]')||(e.target.closest('#adm')&&S&&!S.admin))){e.preventDefault();abrirAdmin()}});
 const dataNum=(t)=>{const m=/(\d+)\/(\d+)\/(\d+)/.exec(t||'');return m?(+m[3])*10000+(+m[2])*100+(+m[1]):0};
 
 /* painel genérico de uma tarefa com passos (correções, backup, processos, espaço) */
@@ -2738,8 +2820,7 @@ function cpfFmt(k,v){if(v==null)return '—';if(k==='turbo')return CPF_TURBO[v]|
 function pintarCpf(){
  const d=CPF.d;if(!d||atual!=='cpu')return;
  const sig=JSON.stringify([d,S&&S.admin]);if(CPF.sig===sig)return;CPF.sig=sig;
- semAdm('cpAdm','Sem Administrador, os perfis não conseguem mudar o plano de energia.'+NOADM);
- if(!d.windows){$('#cpHero').innerHTML=vazio('info','Só no Windows','Os perfis de desempenho da CPU mudam o plano de energia do Windows.');$('#cpPerfis').innerHTML='';$('#cpAgora').innerHTML='';$('#cpBios').innerHTML='';return}
+  if(!d.windows){$('#cpHero').innerHTML=vazio('info','Só no Windows','Os perfis de desempenho da CPU mudam o plano de energia do Windows.');$('#cpPerfis').innerHTML='';$('#cpAgora').innerHTML='';$('#cpBios').innerHTML='';return}
  const nomes={padrao:'Padrão do Windows',desempenho:'Desempenho',maximo:'Máximo',fresco:'Fresco (página Resfriamento)',gelado:'Gelado (página Resfriamento)'};
  const chip=t=>`<span class="chip on" style="cursor:default">${esc(t)}</span>`;
  const resumo=d.atual==='padrao'?`Hoje o processador usa o comportamento normal do plano de energia “${esc(d.plano||'ativo')}”. Escolha um perfil abaixo para liberar mais desempenho. Dá para voltar ao padrão a qualquer momento.`
@@ -2748,7 +2829,7 @@ function pintarCpf(){
   <div class="chips" style="margin:10px 0 12px">${d.fisicos?chip(d.fisicos+' núcleos · '+d.logicos+' threads'):chip(d.logicos+' threads')}${d.mhz?chip('Agora '+d.mhz+' MHz'):''}${d.mhz_max?chip('Máx. '+d.mhz_max+' MHz'):''}${chip('Perfil: '+nomes[d.atual])}</div>
   <p class="sub2">${resumo}</p></div>`;
  $('#cpPerfis').innerHTML=d.perfis.map(p=>{const at=d.atual===p.id,vazioP=p.id==='padrao'&&!d.guardado;
-  const bt=at?`<button class="bt" disabled>Perfil atual</button>`:(p.id==='padrao'&&!d.guardado?`<button class="bt" disabled>Já está no padrão</button>`:`<button class="bt ${p.id==='padrao'?'':'p'}" data-act="cp_perfil" data-id="${p.id}" ${S&&S.admin?'':'disabled'}>${p.id==='padrao'?'Voltar ao padrão':'Usar este perfil'}</button>`);
+  const bt=at?`<button class="bt" disabled>Perfil atual</button>`:(p.id==='padrao'&&!d.guardado?`<button class="bt" disabled>Já está no padrão</button>`:`<button class="bt ${p.id==='padrao'?'':'p'}" data-act="cp_perfil" data-id="${p.id}">${p.id==='padrao'?'Voltar ao padrão':'Usar este perfil'}</button>`);
   return `<div class="cd cpc ${at?'sel':''}"><span class="tg">${at?'ATIVO':esc(p.tag)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p><ul>${p.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${bt}</div>`}).join('');
  $('#cpAgora').innerHTML=`<h3>Como está agora (na tomada)</h3><p class="sub2" style="margin:0 0 6px">Plano de energia: <b>${esc(d.plano||'—')}</b>. Em notebook, na bateria nada muda.</p>`+Object.keys(d.rotulos).map(k=>`<div class="cpv"><span>${esc(d.rotulos[k])}</span><b>${esc(cpfFmt(k,d.valores[k]))}</b></div>`).join('');
  $('#cpBios').innerHTML=`<h3>E o overclock de verdade da CPU?</h3><p>O clock fixo (multiplicador) do processador só pode ser mudado na <b>BIOS</b> da placa-mãe, e só em processadores destravados (Intel com final K, AMD Ryzen). Nenhum programa do Windows faz isso com segurança, por isso o Th Boost não mexe nisso: os perfis ao lado mudam como o Windows usa o processador (turbo, núcleos e velocidade), sem gravar nada na BIOS.</p>
@@ -2787,15 +2868,14 @@ function pintarRf(s){
  if(!d.windows){$('#rfHero').innerHTML=vazio('info','Só no Windows','O resfriamento muda o plano de energia do Windows. Aqui você vê apenas uma prévia.');$('#rfBarra').innerHTML='';$('#rfAgora').innerHTML='';$('#rfDicas').innerHTML='';return}
  if(RF.sel!=null&&RF_ORD[RF.sel]===d.atual)RF.sel=null;
  const idx=RF.sel!=null?RF.sel:Math.max(0,RF_ORD.indexOf(d.atual));
- semAdm('rfAdm','Sem Administrador, a barra não consegue mudar o plano de energia.'+NOADM);
- const sig=JSON.stringify([d.atual,d.aplicado,d.guardado,d.plano,S&&S.admin,d.cpu]);
+  const sig=JSON.stringify([d.atual,d.aplicado,d.guardado,d.plano,S&&S.admin,d.cpu]);
  if(sig!==RF.sig){RF.sig=sig;
   const fr=d.frios||[],atNome={padrao:'Normal',fresco:'Fresco',gelado:'Gelado',desempenho:'Desempenho',maximo:'Máximo'}[d.atual]||d.atual;
   const aviso=(d.atual==='desempenho'||d.atual==='maximo')?` O processador está no perfil “${atNome}”, da página Processador. Escolher um nível aqui troca esse perfil.`:'';
   $('#rfHero').innerHTML=`<div><h3 class="mmk">ESFRIAR O PC OU O NOTEBOOK</h3><h2 style="font-size:30px;line-height:1.15">${esc(d.cpu||'Seu computador')}</h2>
    <div class="chips" style="margin:10px 0 12px"><span class="chip on" style="cursor:default">Nível: ${esc(atNome)}</span>${d.fisicos?`<span class="chip on" style="cursor:default">${d.fisicos} núcleos · ${d.logicos} threads</span>`:''}</div>
    <p class="sub2">Esta barra faz o processador gerar menos calor: ele não passa de uma velocidade máxima e o turbo (a velocidade extra, que é o que mais esquenta) fica desligado. O Windows aumenta a ventoinha sozinho antes de reduzir a velocidade.${esc(aviso)}</p></div>`;
-  const mudou=RF_ORD[idx]!==d.atual,adm=!!(S&&S.admin);
+  const mudou=RF_ORD[idx]!==d.atual,adm=true;/* v10.1: plano de energia não precisa de Administrador */
   $('#rfBarra').innerHTML=`<div class="rf-t"><h2>Barra de resfriamento</h2><span class="sub2">Arraste e depois aperte Aplicar</span></div>
    <div><input type="range" id="rfRg" min="0" max="2" step="1" value="${idx}" ${adm?'':'disabled'} aria-label="Nível de resfriamento" style="--p:${idx*50}%"><div class="rf-pe" id="rfPe"><span class="${idx===0?'on':''}">Normal</span><span class="${idx===1?'on':''}">Fresco</span><span class="${idx===2?'on':''}">Gelado</span></div></div>
    <div class="rf-card" id="rfCard">${rfCard(fr.find(p=>p.id===RF_ORD[idx]))}</div>
@@ -2814,7 +2894,7 @@ document.addEventListener('input',e=>{
  e.target.style.setProperty('--p',(i*50)+'%');
  $$('#rfPe span').forEach((x,k)=>x.classList.toggle('on',k===i));
  $('#rfCard').innerHTML=rfCard(fr.find(p=>p.id===RF_ORD[i]));
- const mudou=RF_ORD[i]!==d.atual,b=$('#rfAplicar');b.disabled=!mudou||!(S&&S.admin);b.textContent=mudou?(i===0?'Voltar ao Normal':'Aplicar este nível'):'Nível em uso'});
+ const mudou=RF_ORD[i]!==d.atual,b=$('#rfAplicar');b.disabled=!mudou;b.textContent=mudou?(i===0?'Voltar ao Normal':'Aplicar este nível'):'Nível em uso'});
 document.addEventListener('click',e=>{
  const b=e.target.closest('#rfAplicar');if(!b||b.disabled)return;
  const d=RF.d;if(!d||RF.sel==null)return;const id=RF_ORD[RF.sel];

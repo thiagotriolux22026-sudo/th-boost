@@ -1,15 +1,14 @@
 {
- "versao": "v10.0",
- "zip": "https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/atualizacao/Th-Boost-v10.0-atualizacao.zip",
- "sha256": "f92dc5d648c310fa6d3e3d04d7bfef1266a61eec6aef7af3d2f23e9fa79a463d",
- "tamanho": 399495,
+ "versao": "v10.1",
+ "zip": "https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/atualizacao/Th-Boost-v10.1-atualizacao.zip",
+ "sha256": "2f7b1d03ad8f8f353527b10794967ea1791fd8d47c4719912546fc2f7caf0a86",
+ "tamanho": 408559,
  "data": "2026-12-01",
  "novidades": [
-  "Otimizar tudo agora otimiza de verdade: aplica os ajustes do Windows e mostra o antes e depois",
-  "Notebook não superaquece mais: o plano antigo que travava o processador em 100% é consertado sozinho",
-  "Aviso de freio puxado: perfil Gelado/Fresco ou limite de CPU baixo com botão para tirar",
-  "Jogos sem travadinhas: prioridade certa, placa NVIDIA lida sem abrir o nvidia-smi e painel mais leve",
-  "A limpeza não apaga mais cache útil dos navegadores, Discord e Steam (deixava tudo mais lento)",
-  "Tudo o que muda no Windows pode ser desfeito em Desfazer tudo"
+  "Teste de desempenho: mede processador, memória, disco e tempo de resposta e mostra quanto o PC ganhou",
+  "Processador e Resfriamento funcionam sem Administrador; o resto ganhou o botão Abrir como Administrador",
+  "Aviso de temperatura: avisa quando o processador ou a placa de vídeo esquentam demais, com dicas",
+  "Limpeza automática semanal dos temporários e do lixo do Windows (dá para desligar)",
+  "Segundo plano mais leve: o ícone perto do relógio gasta bem menos"
  ]
 }

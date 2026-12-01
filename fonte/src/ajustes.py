@@ -508,6 +508,7 @@ class AjusteMemoriaComprimida(Ajuste):
 class AjustePotencia(Ajuste):
     """Uma configuração do plano de energia ativo (powercfg). Ler o estado é rápido: vem direto do registro do plano.
     Padrão do Windows quando ninguém mexeu: valor 1 (ligado) tanto na tomada quanto na bateria."""
+    precisa_admin = False  # v10.1: o powercfg deixa qualquer usuário mudar o plano de energia
 
     def __init__(self, id, grupo, titulo, desc, subgrupo, config, **kw):
         super().__init__(id, grupo, titulo, desc, **kw)

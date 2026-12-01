@@ -191,8 +191,8 @@ class CpuPerfilMixin:
             raise ValueError("perfil inválido")
         if not IS_WIN:
             return self.msg("O perfil da CPU só existe no Windows.")
-        if not e_admin():
-            return self.msg("Mudar o plano de energia precisa do Th Boost aberto como Administrador. Feche e abra pelo atalho da área de trabalho.")
+        # v10.1: sem trava de Administrador. O Windows deixa qualquer usuário mudar o plano de energia (powercfg);
+        # se algum PC recusar, o próprio passo avisa ("O Windows recusou a mudança...") e nada fica pela metade.
         self.msg("Aplicando o perfil da CPU...")
         self.em_fundo(lambda: self.t_cpu_perfil_definir(nivel))
 

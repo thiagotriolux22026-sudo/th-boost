@@ -1,7 +1,7 @@
-TH BOOST v10.0 - COMO USAR
+TH BOOST v10.1 - COMO USAR
 ==========================
 
-SE VOCE JA USA A v9.8, v9.7, v9.6, v9.5, v9.4, v9.3, v9.2, v9.1, v9.0.1, v9.0, v8.9, v8.8, v8.7, v8.6, v8.5, v8.4, v8.3, v8.2, v8.1.x, v8.0, v7.x (ou v6.x)
+SE VOCE JA USA A v10.0, v9.8, v9.7, v9.6, v9.5, v9.4, v9.3, v9.2, v9.1, v9.0.1, v9.0, v8.9, v8.8, v8.7, v8.6, v8.5, v8.4, v8.3, v8.2, v8.1.x, v8.0, v7.x (ou v6.x)
    Feche o Th Boost (use o "Encerrar Th Boost.bat" se ele estiver em segundo plano),
    troque os arquivos th_boost.py e "Th Boost.ico" pelos novos e abra de novo pelo atalho.
    Para o atalho da area de trabalho ganhar o icone novo, rode "Criar atalho na area de trabalho.bat" de novo.
@@ -37,6 +37,25 @@ PRIMEIRA INSTALACAO
    - A janela abre como um aplicativo do Edge (ou do Chrome).
 
 4) (Opcional) "Gerar executavel.bat" cria o "Th Boost.exe", que abre direto, sem precisar do .bat.
+
+NOVIDADES DA v10.1
+- TESTE DE DESEMPENHO (pagina nova, logo abaixo do Dashboard): mede de verdade o processador (1 nucleo e todos),
+  a memoria, o disco e o tempo de resposta do Windows, em uns 15 segundos, sem mudar nada no PC. Da uma nota
+  (1000 = PC gamer medio atual) e compara com o teste anterior: faca antes e depois de otimizar para ver o ganho.
+  Cada parte e medida 3 vezes e fica a melhor, entao um clique no meio nao estraga a nota. Em notebook, espere uns
+  3 minutos entre dois testes (o processador ainda quente da nota menor; o Th Boost avisa).
+- AVISO DE TEMPERATURA: se o processador passar de 92 graus ou a placa de video de 88, aparece um aviso vermelho
+  na pagina Inicio com dicas (e, com o Th Boost em segundo plano, um balao perto do relogio). Desliga em
+  Configuracoes. A temperatura do processador precisa do Th Boost aberto como Administrador.
+- LIMPEZA AUTOMATICA SEMANAL: uma vez por semana, com o PC parado ha alguns minutos e sem jogo aberto, apaga
+  sozinho os temporarios e o lixo do Windows. Nao mexe em ajustes nem no cache dos navegadores. Desliga em
+  Configuracoes.
+- SEGUNDO PLANO MAIS LEVE: o icone perto do relogio consulta o programa a cada 5 segundos (antes 2) e reaproveita
+  a conexao.
+- MENOS "PRECISA DE ADMINISTRADOR": Processador, Resfriamento e a suspensao do USB funcionam para qualquer pessoa
+  (o Windows deixa mudar o plano de energia sem Administrador). O que o Windows exige de verdade (servicos,
+  overclock, remover apps...) agora tem o botao "Abrir como Administrador": o Windows pergunta, voce clica em Sim
+  e o Th Boost reabre sozinho com tudo liberado. Nao precisa mais fechar e abrir pelo atalho.
 
 NOVIDADES DA v10.0 (a versao que otimiza de verdade)
 - "OTIMIZAR TUDO" AGORA OTIMIZA DE VERDADE. Antes ele so apagava o cache dos navegadores e programas (que eles
