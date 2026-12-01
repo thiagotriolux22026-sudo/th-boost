@@ -592,7 +592,8 @@ def escolher_exe_do_jogo():
               "$d=New-Object System.Windows.Forms.OpenFileDialog; $d.Title='Escolha o programa do jogo (.exe)'; "
               "$d.Filter='Programas (*.exe)|*.exe'; $d.CheckFileExists=$true; "
               "if($d.ShowDialog($f) -eq 'OK'){[Console]::OutputEncoding=[Text.Encoding]::UTF8; Write-Output $d.FileName}; $f.Close()")
-    cod, saida = executar(["powershell", "-STA", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script], timeout=600)
+    cod, saida = executar(["powershell", "-STA", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script], timeout=600,
+                          encoding="utf-8-sig")
     if cod != 0:
         return ""
     linhas = [x.strip() for x in saida.splitlines() if x.strip()]

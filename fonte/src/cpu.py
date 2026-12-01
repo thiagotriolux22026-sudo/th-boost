@@ -17,7 +17,9 @@
 #  - o que o Windows não deixa limitar (como abas protegidas do navegador) ganha só prioridade baixa, que é devolvida
 #    ao normal quando o limite é desligado.
 
-CPU_MIN, CPU_MAX, CPU_PADRAO = 10, 90, 40
+# v10: o mínimo subiu de 10% para 25%. Com 10%, navegador, Discord e launchers travavam (vídeo engasgando, voz cortando)
+# e parecia que o PC tinha ficado mais lento.
+CPU_MIN, CPU_MAX, CPU_PADRAO = 25, 90, 40
 CPU_JOB_NOME = "Local\\ThBoost_LimiteCPU"
 _CPU_CATS = frozenset({"navegador", "nuvem", "atualizador", "dispensavel"})  # v9.1: sem "launcher" (os jogos nascem dele) e sem "outro" (OBS, voz, áudio)
 _PASTAS_JOGO = ("\\steamapps\\common\\", "\\epic games\\", "\\gog games\\", "\\riot games\\", "\\xboxgames\\",

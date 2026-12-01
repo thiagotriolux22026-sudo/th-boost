@@ -1,0 +1,592 @@
+TH BOOST v10.0 - COMO USAR
+==========================
+
+SE VOCE JA USA A v9.8, v9.7, v9.6, v9.5, v9.4, v9.3, v9.2, v9.1, v9.0.1, v9.0, v8.9, v8.8, v8.7, v8.6, v8.5, v8.4, v8.3, v8.2, v8.1.x, v8.0, v7.x (ou v6.x)
+   Feche o Th Boost (use o "Encerrar Th Boost.bat" se ele estiver em segundo plano),
+   troque os arquivos th_boost.py e "Th Boost.ico" pelos novos e abra de novo pelo atalho.
+   Para o atalho da area de trabalho ganhar o icone novo, rode "Criar atalho na area de trabalho.bat" de novo.
+   Seus ajustes antigos continuam valendo e o "ajustes_backup.json" continua sendo usado.
+
+ANTES DE TUDO: PRECISA DO PYTHON (so se for usar o th_boost.py, nao o .exe)
+   Em um computador que nunca teve Python:
+   1) Baixe em https://www.python.org/downloads/ e abra o instalador.
+   2) MARQUE a caixa "Add python.exe to PATH" e clique em Install Now.
+   3) Abra o Th Boost de novo.
+   Se o Windows disser "Python nao foi encontrado" ou abrir a Microsoft Store, e o atalho
+   falso da Microsoft: instalando pelo site acima ele passa a funcionar.
+   Para levar para outros computadores sem instalar Python: gere o "Th Boost.exe" uma vez
+   (Gerar executavel.bat) e copie so esse arquivo.
+
+PRIMEIRA INSTALACAO
+1) Coloque estes arquivos na mesma pasta:
+      th_boost.py
+      Th Boost.ico
+      Abrir Th Boost.bat
+      Encerrar Th Boost.bat
+      Gerar executavel.bat
+      Criar atalho na area de trabalho.bat
+   (Se existirem arquivos antigos do "T Otimize", pode apagar.)
+   O contador de FPS (PresentMon) se instala com um clique na pagina "FPS na tela".
+
+2) De dois cliques em "Criar atalho na area de trabalho.bat" (uma vez so).
+   Ele cria o atalho "Th Boost" na area de trabalho, com o icone novo (T azul em 3D).
+
+3) Abra pelo atalho (ou por "Abrir Th Boost.bat").
+   - Ele pede permissao de Administrador (clique em Sim).
+   - Na primeira vez instala o psutil sozinho (precisa de internet).
+   - A janela abre como um aplicativo do Edge (ou do Chrome).
+
+4) (Opcional) "Gerar executavel.bat" cria o "Th Boost.exe", que abre direto, sem precisar do .bat.
+
+NOVIDADES DA v10.0 (a versao que otimiza de verdade)
+- "OTIMIZAR TUDO" AGORA OTIMIZA DE VERDADE. Antes ele so apagava o cache dos navegadores e programas (que eles
+  recriam na hora, deixando tudo MAIS lento depois) e trocava o plano de energia. Agora ele:
+     1) cria um ponto de restauracao do Windows;
+     2) fecha o que roda escondido a toa (Widgets, Vincular ao Celular, telemetria...);
+     3) aplica de verdade os ajustes seguros do Windows (Game DVR, telemetria, anuncios, efeitos pesados,
+        servicos inuteis, Game Bar, jogos em janela no Windows 11...);
+     4) tira atualizadores e programas inuteis da inicializacao (Discord, Steam, Spotify continuam abrindo);
+     5) apaga temporarios e lixo do Windows (relatorios de erro, despejos de memoria, atualizacoes antigas);
+     6) tira os "freios" do processador (perfil Fresco/Gelado e limite de CPU baixo esquecidos ligados);
+     7) acerta a energia e limpa o DNS;
+     8) mede o PC antes e depois e mostra o resultado real (ajustes, lixo, processos, RAM livre).
+  Tudo o que muda no Windows pode ser desfeito em "Desfazer tudo" na pagina da Otimizacao Extrema.
+- NOTEBOOK NAO SUPERAQUECE MAIS: as versoes antigas deixavam o processador do notebook travado em 100%, com todos os
+  nucleos acordados e turbo agressivo. Ele esquentava e cortava a propria velocidade (ficava MAIS lento). Agora,
+  em notebook, o Th Boost usa o modo "Melhor desempenho" do Windows e conserta sozinho o plano antigo ao abrir.
+- AVISO DE FREIO PUXADO: se o perfil Fresco/Gelado ou um limite de CPU baixo estiver ligado, a pagina Inicio
+  mostra um aviso com o botao "Tirar os freios".
+- JOGOS SEM TRAVADINHAS:
+     * o jogo ganha prioridade "Acima do normal" (antes era "Alta", que roubava tempo do audio, do mouse e do driver);
+     * a placa NVIDIA e lida direto pelo driver (antes abria o nvidia-smi.exe a cada 1,5 segundo, o que dava
+       micro-travadas; em PC sem NVIDIA ele tentava abrir a toa);
+     * durante o jogo o painel se atualiza a cada 3 segundos e confere menos coisas;
+     * o limite de CPU minimo subiu de 10% para 25% (com 10% navegador e Discord travavam).
+- MENOS COISA QUE PIORAVA O PC: a Extrema nao zera mais o "SystemResponsiveness" (dava estalo no audio) e a
+  Suprema nao desliga mais a compressao de memoria nem os servicos por usuario sozinha (continuam na pagina de
+  ajustes para quem quiser). A limpeza nao apaga mais cache de shader/GPU dos navegadores, Discord e Steam, e so
+  apaga atualizacoes do Windows baixadas ha mais de 3 dias.
+- JANELA MAIS LEVE: o painel abre sem extensoes nem trafego de fundo do Edge. Nomes com acento (ex.: "Desempenho
+  Maximo") aparecem certos.
+- Visual: transicoes entre paginas, cartoes que aparecem ao rolar, sons curtos de clique e de conclusao (da v9.8),
+  numeros do resultado entrando um a um.
+
+NOVIDADES DA v9.6
+- TELA DA OTIMIZACAO: ao apertar Otimizar (e tambem na Otimizacao Extrema/Suprema e no "Otimizar e jogar") abre uma
+  janela com um circulo que vai enchendo com a porcentagem (0% a 100%) e a lista do que esta sendo feito:
+     verde com visto .... passo feito
+     circulo girando .... fazendo agora
+     circulo vazio ...... ainda falta
+  Quando termina aparece "OTIMIZADO COM SUCESSO" com o resumo (lixo apagado, passos feitos, RAM livre...) e o botao
+  Concluir. Na Extrema/Suprema tambem tem "Parar" durante e "Reiniciar agora" no fim, quando precisa reiniciar.
+  "Esconder esta janela" deixa a otimizacao rodando por tras; no fim o resultado aparece do mesmo jeito.
+- PAGINA DO MOUSE NOVA: o mouse fica grande no meio, com uma luz na cor da marca atras, e os cartoes ficam dos dois
+  lados. Na esquerda da pagina tem um menu proprio:
+     Desempenho ...... Mira precisa, Suspensao de USB, Velocidade do cursor e Modo competitivo
+     Testes .......... teste de mouse (Hz e botoes) e teste de cliques por segundo (CPS)
+     Foto do mouse ... usar a sua foto (sem o fundo) ou achar uma foto na internet
+     Teclado ......... Teclado rapido e teste de teclado
+  Embaixo do menu fica o botao "Escolher o mouse". O Th Boost lembra a ultima parte que voce abriu.
+- SUA FOTO DO MOUSE, SEM O FUNDO: em "Usar minha foto", o Th Boost tira o fundo da foto sozinho e mostra so o mouse,
+  solto no meio da pagina (igual imagem de loja). Para sair recortada:
+     coloque o mouse em cima de uma folha branca ou de uma mesa lisa, tire a foto de cima, com luz boa e sem sombra
+     forte. Mouse preto ou colorido sai melhor em fundo claro; mouse branco sai melhor em fundo escuro.
+  Se o fundo tiver muita coisa (teclado, papeis, tapete estampado), ele guarda a foto inteira, como antes.
+- CORES MAIS VIVAS: na "Cor do painel", o Vermelho, o Rosa e o Roxo agora ficam fortes em tudo (botoes, cartoes,
+  graficos, logo e brilhos), igual o vermelho do Dashboard, e nao mais "clarinhos". As outras cores ja estavam no
+  maximo que a tela mostra e continuam iguais.
+- DESENHOS DOS MOUSES MAIS REALISTAS: brilho, volume, sombra embaixo e a rodinha com textura. O nome da marca agora
+  aparece so no texto embaixo do desenho.
+
+NOVIDADES DA v9.5
+- QUEM SEGURA O SEU FPS? O Th Boost agora mostra o "gargalo": se quem esta no limite e o PROCESSADOR (CPU) ou a
+  PLACA DE VIDEO (GPU). Aparece no FPS na tela (linha "Gargalo") e no Monitor, com o que fazer:
+     Gargalo CPU ...... o processador esta no limite e a placa sobra (ex.: processador em 100% e placa em 20%).
+                        O overclock da placa NAO aumenta o FPS assim. O que ajuda: Modo FPS On, grafico leve no perfil
+                        "Processador fraco" e menos programas abertos.
+     Gargalo GPU ...... a placa esta no limite: aqui o overclock da placa e o grafico leve ajudam.
+     nenhum ........... nenhum dos dois no limite: o FPS esta preso por um limite do proprio jogo (limite de FPS/VSync).
+  Nenhum programa consegue passar o trabalho do processador para a placa: cada um faz uma parte do jogo.
+- GRAFICO LEVE: PERFIL "PROCESSADOR FRACO" (Modos > Modo FPS On > Grafico leve nos jogos). Para quando o processador
+  fica em 100% e a placa de video sobra: o que pesa no processador (sombras, distancia de visao, particulas, efeitos)
+  fica no minimo, e o que so pesa na placa (texturas medias, materiais, suavizacao MSAA 2x, filtro de textura 16x)
+  sobe. O FPS fica o mesmo do minimo, a imagem fica melhor e a placa passa a trabalhar mais. No Roblox fica no minimo
+  (la um controle so mexe nos dois). O outro perfil, "Tudo no minimo", e para quando a placa e que esta no limite.
+
+NOVIDADES DA v9.4
+- GRAFICO LEVE NOS JOGOS (junto do Modo FPS On). Na pagina Modos, no cartao do Modo FPS On, tem a chave
+  "Grafico leve nos jogos" (ja vem ligada). Com ela ligada, ao ligar o Modo FPS On o Th Boost deixa o grafico do
+  VALORANT, do CS2 e do ROBLOX no minimo, para ganhar FPS, mas com a resolucao em 100% (a imagem continua nitida):
+     Valorant ... sombras, texturas, detalhes, efeitos, vegetacao, pos-processamento e suavizacao no minimo
+     CS2 ........ sombras, texturas, sombreamento, particulas, oclusao de ambiente e suavizacao (MSAA) no minimo,
+                  filtro de textura bilinear e HDR em "Desempenho". FSR desligado (resolucao 100%). Nao mexe nas
+                  sombras dinamicas nem na resolucao da tela.
+     Roblox ..... qualidade grafica 1 (a mais baixa)
+  Ao desligar o Modo FPS On, cada item volta ao valor que voce usava. So os itens de grafico mudam: sensibilidade,
+  volume, teclas e o resto continuam como estao.
+  * O JOGO PRECISA ESTAR FECHADO. Se ele estiver aberto, o Th Boost espera ele fechar para trocar (o jogo regrava o
+    arquivo ao sair). Entao: ligue o Modo FPS On e depois abra o jogo.
+  * Se voce fechar o Th Boost com o Modo FPS On ligado, o grafico dos jogos volta (o do jogo que estiver aberto volta
+    na proxima vez que o Th Boost abrir).
+  * Antes de mexer, o Th Boost guarda uma copia inteira de cada arquivo em %LOCALAPPDATA%\ThBoost\grafico.
+  * Funciona com todas as contas do Valorant e da Steam deste PC.
+
+NOVIDADES DA v9.3
+- OVERCLOCK NAS PLACAS NVIDIA MAIS ANTIGAS. Em placas como a GTX 750, GTX 960, GTX 1050/1060 e outras, a pagina
+  GPU & NVIDIA mostrava "nao aceita" no nucleo e na memoria: a biblioteca que o Th Boost usava (NVML) so deixa mexer
+  nisso nas placas e drivers mais novos. Agora, quando ela nao deixa, o Th Boost usa a outra biblioteca que vem no
+  driver da NVIDIA (NVAPI), do mesmo jeito que os programas de overclock: muda so o "deslocamento" do clock no estado
+  de jogo da placa, dentro do limite que o proprio driver informa. Funciona das GTX 600 em diante.
+  * Na barra: 150% = nucleo +150 MHz e memoria +250 MHz nessas placas (100% = +105 e +175).
+  * Continua igual: nada fica gravado na placa (reiniciar o PC volta ao padrao), zera ao fechar o Th Boost e desliga
+    sozinho se a placa passar de 88 graus.
+  * Se algum item continuar "nao aceita", agora aparece o motivo embaixo (por exemplo: em notebook o proprio driver
+    costuma travar o nucleo e a memoria).
+  * Placas AMD e Intel: o Th Boost nao faz overclock nelas. Use o AMD Software: Adrenalin (Desempenho > Ajuste) ou o
+    Intel Graphics Software / Arc Control. O video integrado do processador (Intel UHD/Iris) nao aceita overclock.
+
+NOVIDADES DA v9.2
+- PAGINA NOVA: "COR DO PAINEL" (no menu, perto de Configuracoes). Escolha a cor do Th Boost inteiro: menu, botoes,
+  graficos, logo e brilhos mudam juntos, na hora. Tem 8 cores prontas (Azul, Ciano, Verde, Dourado, Laranja, Vermelho,
+  Rosa e Roxo) e a barra "Do seu jeito" para qualquer tom. A escolha fica guardada. "Voltar ao azul" volta ao padrao.
+  As cores de aviso nao mudam: verde e tudo certo, amarelo e atencao e vermelho e problema. A janelinha do FPS na tela
+  acompanha a cor. O icone do programa (atalho, barra de tarefas) continua azul.
+- LOGO AZUL NO QUE FOI FIXADO (menu Iniciar, barra de tarefas e area de trabalho). O Windows guarda a imagem antiga de
+  cada icone, por isso o logo vermelho antigo continuava aparecendo no atalho fixado mesmo com o painel azul. Agora, ao
+  abrir, o Th Boost passa os atalhos dele para o icone azul novo e avisa o Windows para redesenhar. Pode levar alguns
+  segundos (ou abrir o menu Iniciar de novo) para aparecer.
+  * Se voce usa o "Th Boost.exe": ele leva o icone de quando foi gerado. Rode o "Gerar executavel.bat" de novo para o
+    proprio .exe ficar azul.
+  * A atualizacao pelo botao ATUALIZAR agora tambem troca o "Th Boost.ico".
+- PAGINA NOVA: "FPS NA TELA" (no menu, logo depois de Jogos). Uma janelinha num canto da tela, por cima do jogo, mostrando:
+     FPS ............ quadros por segundo agora (verde a partir de 60, amarelo de 30 a 59, vermelho abaixo de 30)
+     1% baixo ....... o FPS dos piores momentos dos ultimos 10 segundos (e o numero que mostra as travadinhas)
+     Quadro ......... quanto tempo cada quadro leva, em milissegundos
+     CPU e GPU ...... uso em % e temperatura (fica amarela e depois vermelha quando esquenta demais)
+     RAM ............ memoria em uso
+  Na pagina voce escolhe o canto da tela (os 4 cantos), o tamanho (pequeno, medio ou grande) e quais itens aparecem,
+  com uma previa ao lado. Ligue na chave e abra o jogo.
+  * Ctrl+Shift+F esconde e mostra a janelinha durante o jogo.
+  * A janelinha nao pega clique nem teclado: o mouse continua indo para o jogo.
+  * Ela NAO entra dentro do jogo (nao injeta nada no jogo): e uma janela comum do Windows por cima dele. Por isso nao
+    deve dar problema com anti-cheat.
+  * LIMITE: funciona com jogos em JANELA ou em TELA CHEIA SEM BORDAS (a maioria dos jogos atuais). Em TELA CHEIA
+    EXCLUSIVA alguns jogos nao deixam nenhuma janela aparecer por cima: se ela nao aparecer, troque nas opcoes de video
+    do jogo para "Tela cheia sem bordas" (ou "Janela sem bordas").
+  * Se voce fechar a janela do Th Boost com o FPS na tela ligado, ele continua rodando escondido para o FPS seguir
+    aparecendo. Para fechar tudo: desligue a chave, ou use o "Encerrar Th Boost.bat".
+  * Se outro programa ja usa o Ctrl+Shift+F, a pagina avisa (ai, para esconder, desligue na chave).
+  * A temperatura do processador so aparece se o PC informar ao Windows (a maioria nao informa); senao a linha some.
+  * Se a janelinha nao conseguir abrir neste PC (por exemplo, o Python foi instalado sem a parte de janelas "tcl/tk"),
+    o Th Boost desliga o FPS na tela e explica o que fazer, em vez de ficar tentando sem parar.
+- CONTADOR DE FPS COM UM CLIQUE. O FPS vem do PresentMon, o contador oficial, gratuito e de codigo aberto da Intel.
+  Antes voce tinha que baixar e colocar na pasta. Agora, na pagina FPS na tela, clique em
+  "Instalar contador": o Th Boost baixa a versao 2.6.0 do site oficial (GitHub da Intel), confere a impressao digital do
+  arquivo (se nao for exatamente o arquivo oficial, ele recusa e nao grava nada) e guarda na pasta do Th Boost.
+  O Monitor tambem ganhou o botao "Ligar contador" e mostra o 1% baixo.
+- "MODO FPS ON" ARRUMADO. Antes ele so ligava se o PresentMon estivesse na pasta, por isso parecia nao funcionar. Agora
+  ele liga sempre: da prioridade ao jogo (Modo Leve: o jogo, que esta na frente, fica com prioridade alta e os outros
+  programas ficam com prioridade mais baixa; Discord, OBS e audio ficam de fora) e coloca
+  um plano de energia de desempenho (sem desfazer o perfil de processador que voce escolheu, e sem trocar o plano no
+  notebook fora da tomada). Ao desligar, o Modo Leve e o plano de energia voltam como estavam. Se o contador estiver
+  instalado, ele tambem liga o FPS.
+  Se voce desligar o Modo FPS On no meio de uma sessao de jogo (ou o jogo fechar com ele ligado), cada um devolve o que
+  era de antes na hora certa: nada fica preso no Modo Leve. O contador de FPS e a janelinha nao perdem prioridade.
+  O QUE ESPERAR: o Modo FPS On deixa o Windows trabalhar a favor do jogo, o que ajuda a tirar travadinhas quando ha
+  outros programas pesados abertos. Ele NAO muda o grafico do jogo (qualidade, brilho ou cores): isso so muda nas opcoes
+  de video do proprio jogo ou no painel da placa de video.
+
+NOVIDADES DA v9.1 (revisao completa: cada pagina foi conferida)
+- JOGOS SEM TRAVADINHAS
+  * Liberar a RAM ficou inteligente: so age quando a memoria esta apertada (menos de 25% livre) e nunca mexe no jogo,
+    no programa da frente, no Discord, no OBS ou no audio. Antes ele esvaziava a memoria de tudo (inclusive do jogo) e o
+    Windows tinha que recarregar do disco, o que causava travadinhas.
+  * A limpeza nunca mais apaga o cache de shader da placa de video (NVIDIA/AMD/DirectX). Sem ele o jogo recompila tudo e
+    trava nas primeiras partidas.
+  * Durante uma sessao de jogo o Th Boost le menos coisas (placa de video a cada 5 s, prioridades a cada 6 s): sobra mais
+    processador para o jogo.
+  * Modo Leve: nao mexe mais em Discord, OBS, Spotify, Voicemeeter, Steam e audio, e nao muda programas que ja tinham
+    outra prioridade escolhida por voce.
+  * Limite de CPU: launchers de jogos (Steam, Epic...) e tudo o que eles abrem ficam de fora. Antes um jogo aberto pela
+    Steam podia herdar o limite.
+  * Novo ajuste do Windows 11: "Otimizacoes para jogos em janela" (menos atraso e G-Sync/FreeSync em janela sem bordas).
+  * Novo: "Nao repassar atualizacoes para outros PCs" pela regra oficial do Windows (sem desligar servicos).
+- CONTADOR DE FPS: funciona com o PresentMon novo (2.x) e com o nome do arquivo baixado (PresentMon-2.x-x64.exe),
+  mostra o FPS do jogo que esta na frente (e nao da area de trabalho) e nao trava mais.
+  Modo FPS On: ao desligar, o Modo Leve e o plano de energia voltam como estavam.
+- PLANO DE ENERGIA: o "Otimizar" e o modo jogo nao desfazem mais o perfil de processador que voce escolheu (Fresco,
+  Gelado...). No notebook fora da tomada o plano nao e trocado. Na Otimizacao Extrema em notebook, na bateria ele
+  continua economizando. Ryzen X3D de 2 blocos (7950X3D, 9950X3D...): o plano nao atrapalha mais o V-Cache.
+- SEGURANCA DOS SEUS ARQUIVOS E AJUSTES
+  * "Otimizar tudo" nao esvazia mais a lixeira sem perguntar (o botao "Esvaziar lixeira" continua em Disco).
+  * Se o PC desligar no meio de um jogo, na proxima vez o Th Boost devolve o plano de energia e os servicos pausados.
+  * Fechar a janela no meio de um backup, correcao, otimizacao ou sessao de jogo nao corta mais o trabalho: ele termina
+    escondido e depois fecha.
+  * Configuracoes e backup dos ajustes sao gravados de forma segura (uma queda de energia nao apaga mais).
+  * Debloat: Spotify, Netflix, Prime Video, Disney+, TikTok, Instagram, Facebook e To Do agora sao risco MEDIO (voce pode
+    ter instalado de proposito) e o botao virou "Marcar os de risco baixo". Se a lista nao carregar, ele avisa (antes
+    dizia "Windows ja esta limpo").
+  * DNS: "Automatico" nao deixa mais um PC com IP fixo sem internet; o DNS que voce usava antes (por exemplo um filtro
+    da familia) fica guardado e da para voltar; Google e Cloudflare agora valem tambem no IPv6.
+  * Overclock em 0% volta ao que a placa tinha antes (por exemplo um ajuste do Afterburner), e nao ao zero de fabrica.
+  * Perfis de mouse e teclado: desligar um perfil desfaz so o que ele ligou.
+  * Ponto de restauracao: agora funciona mesmo se ja houver um criado hoje, e o programa avisa quando o Windows recusa.
+- CORRECOES E TEXTOS MAIS HONESTOS: "Verificar o disco" nao da mais alarme falso; o SFC em portugues e entendido;
+  servicos que o Windows recusa sao avisados (antes contavam como "aplicados"); "Resetar a rede" diz quando deu certo;
+  a pasta Inicializar do Windows aparece na lista de inicializacao; o Python nao aparece mais para desinstalar;
+  links abrem no seu navegador normal.
+  Ajustes que quase nao mudam nada (Nagle, limite de rede, MMCSS) sairam dos "recomendados" e do pacote de FPS, com
+  textos explicando o que realmente fazem.
+- AUTOTESTE: Configuracoes > Autoteste confere neste computador se cada parte do Th Boost funciona (Administrador,
+  energia, PowerShell, registro, servicos, placa de video e driver, temperatura, monitor em Hz, arquivo de paginacao,
+  internet...). Mostra o que corrigir e tem "Copiar relatorio" para mandar ao dono. Nao leva seu nome nem o do PC.
+- ATUALIZACAO MAIS SEGURA: se uma versao nova nao abrir no seu computador, em ate 2 minutos o Th Boost volta sozinho
+  para a versao de antes e avisa. Nada se perde.
+
+NOVIDADES DA v9.0.1
+- Versao de teste do aviso de atualizacao: no uso, e igual a v9.0. Se voce chegou aqui pelo botao ATUALIZAR, deu certo!
+- A atualizacao ficou mais firme no Windows: se o icone ou outro arquivo extra estiver em uso, so o programa e trocado
+  e o resto fica como estava (antes, isso cancelava a atualizacao inteira).
+
+NOVIDADES DA v9.0
+- AVISO DE VERSAO NOVA. Quando o dono publicar uma versao nova do Th Boost, aparece no meio da tela:
+  "O dono atualizou o Th Boost" com as novidades e os botoes ATUALIZAR e DEPOIS.
+  * ATUALIZAR: o programa baixa a versao nova, confere se o arquivo veio inteiro e certo, guarda a versao atual na
+    pasta "versao_anterior" (dentro da pasta do Th Boost), troca os arquivos e abre de novo sozinho. A janela volta em
+    alguns segundos ja na versao nova. Se der qualquer problema, nada e trocado e o Th Boost continua na versao atual.
+  * DEPOIS: o aviso some e volta na proxima vez que voce abrir o programa.
+  * Para nao ser avisado: Configuracoes > Atualizacoes > desligue a chave. La tambem tem "Procurar agora".
+- COMO ELE SABE: quando abre e a cada 6 horas, o Th Boost le um arquivo pequeno (versao.json) do repositorio do dono no
+  GitHub (github.com/thiagotriolux22026-sudo/th-boost). E so uma leitura, como abrir uma pagina: nada do seu computador e
+  enviado. O programa so aceita baixar do repositorio do dono; de qualquer outro endereco ele recusa.
+- SE VOCE USA O "Th Boost.exe" (gerado pelo "Gerar executavel.bat"): o botao ATUALIZAR abre a pagina para baixar, porque o
+  .exe nao consegue trocar a si mesmo. Depois de baixar, gere o .exe de novo.
+- QUEM ESTA NA v8.9 OU ANTES precisa baixar a v9.0 uma vez, do jeito de sempre. Da v9.0 em diante, o aviso cuida disso.
+- VOLTAR PARA A VERSAO ANTERIOR: feche o Th Boost e copie os arquivos da pasta "versao_anterior" de volta para a pasta do
+  programa.
+
+NOVIDADES DA v8.9
+- PRETO E AZUL. O programa inteiro saiu do vermelho e ficou preto e azul (menu, botoes, graficos, paginas, tela de abertura e o
+  icone). O VERMELHO FICOU SO PARA AVISAR ALGO RUIM: temperatura "muito quente", erro, nota ruim e o botao de parar.
+- LOGO EM 3D. O "T" do emblema e as letras "Th Boost" agora sao em 3D: letra preta com borda azul e profundidade azul. Aparece na
+  abertura, no menu e no Inicio (inclusive no modo leve).
+- MENU EM QUADRADINHOS. A coluna da esquerda mostra so os icones, em quadradinhos. ENCOSTE O MOUSE nela e o menu abre cheio, com os
+  nomes, por cima da tela (nada da pagina sai do lugar). Tire o mouse e ele fecha de novo. Pelo teclado (tecla Tab) ele tambem abre.
+- ICONE NOVO. Troque tambem o "Th Boost.ico" e rode "Criar atalho na area de trabalho.bat" de novo. Se o atalho continuar com o icone
+  antigo, e o Windows guardando a imagem velha: reinicie o computador que ele atualiza.
+- MOUSE SEM MARCA: o desenho do mouse que o programa nao reconhece passou a usar o azul. Os mouses das marcas continuam com a cor da
+  marca (Redragon vermelho, Logitech azul, Razer verde...).
+- SOBRE A FOTO "IGUAL AO MOUSE DE VERDADE": o Th Boost nao traz fotos dos fabricantes (elas tem dono e o programa nao baixa nada
+  sozinho), entao o desenho continua sendo uma ilustracao. Para ver o SEU mouse igualzinho, use "Usar minha foto" (ou "Achar foto
+  na internet" e depois "Usar minha foto"): a foto de verdade aparece no lugar do desenho.
+
+NOVIDADES DA v8.8
+- IMAGEM DO SEU MOUSE (pagina Mouse e Precisao). Quando o Th Boost reconhece a marca e o modelo (ou voce escolhe no nome do mouse,
+  no canto de cima), o cartao preto mostra o desenho DAQUELE modelo: formato, cor do corpo, botoes do polegar, botao de DPI, cabo
+  (liso ou trancado), luz RGB ou nao, e se e sem fio (com o receptor USB ao lado).
+     Modelos com desenho proprio: Redragon G105 (ergonomico, cabo trancado, luz RGB, botao de DPI, 2 botoes do polegar), Logitech M170
+     (pequeno, cinza com laterais pretas, sem fio com receptor USB, sem luz), Logitech G502, G203 e G102, G Pro e Superlight, Razer
+     DeathAdder. Qualquer outro Redragon usa o desenho geral da marca; as outras marcas usam o formato mais parecido.
+  Abaixo do desenho aparece a lista de CARACTERISTICAS, mas SO para modelos cuja ficha foi conferida (hoje: Redragon G105 e Logitech
+  M170). Para os outros o programa diz que ainda nao tem a ficha, em vez de inventar numeros.
+  IMPORTANTE: o Th Boost NAO traz fotos oficiais dos fabricantes (elas tem dono e o programa nao baixa nada sozinho). O desenho e uma
+  ILUSTRACAO feita por nos; ele lembra o mouse, mas nao e igual ao produto. Para ver o SEU mouse de verdade:
+     * "Achar foto na internet" abre a busca de imagens do navegador com a marca e o modelo. Voce escolhe e salva a foto que quiser.
+     * "Usar minha foto" deixa voce escolher esse arquivo (PNG, JPG ou WEBP). O programa reduz a imagem (ate 560 pontos) e guarda a
+       foto SO NESTE COMPUTADOR, na pasta ThBoost\mouse_fotos (dentro de %LOCALAPPDATA%). Fica uma foto por modelo, no maximo 30 fotos.
+     * "Tirar foto" apaga a foto e o desenho volta.
+- MODO COMPETITIVO: uma barra logo abaixo do mouse com o botao Ativar/Desligar. Faz o mesmo do antigo "Perfil de mouse competitivo"
+  (mira sem aceleracao, velocidade 10/20 e USB sem suspensao); desligar devolve o que era antes.
+- TESTE DE CLIQUES POR SEGUNDO (CPS): aperte Iniciar e clique no quadro; a contagem de 5 segundos comeca no primeiro clique. Mostra
+  os cliques, a media por segundo e o melhor segundo.
+- TECLADO RAPIDO (ESTILO MAGNETICO): um botao Ligar/Desligar que junta tres coisas: a tecla segurada repete sem esperar, os avisos
+  de acessibilidade do Shift (Teclas de Aderencia etc.) deixam de aparecer no meio do jogo e a suspensao de USB e desligada. A
+  repeticao de teclas passou a valer NA HORA (antes so depois de entrar de novo no Windows). Desligar devolve tudo como estava.
+  LIMITE (importante): isto NAO transforma um teclado comum em teclado magnetico. O teclado magnetico de verdade (que registra a tecla
+  no meio do toque e solta na hora, o "rapid trigger") e uma caracteristica do proprio teclado, e nenhum programa do Windows
+  consegue dar isso a outro teclado. O que o Th Boost faz e tirar as esperas e os avisos do lado do Windows.
+- TESTE DE TECLADO: aperte teclas dentro do quadro; ele mostra as teclas que chegaram, quantas o teclado aceita ao mesmo tempo e
+  quantas teclas diferentes voce testou (se 3 ou 4 teclas juntas nao aparecem, o teclado tem "ghosting" e pode perder comandos em
+  jogos). A tecla Esc encerra o teste. Teclas com Ctrl ou a tecla Windows nao sao capturadas.
+- PAGINA NOVA: RESFRIAMENTO (menu OTIMIZACAO, logo depois de Processador). Uma barra com tres niveis, para PC de mesa e notebook:
+     NORMAL ..... nada e mexido; os valores de antes voltam inteiros.
+     FRESCO ..... o processador nao passa de 90% da velocidade e o turbo (a velocidade extra, que e o que mais esquenta) fica
+                  desligado. Costuma baixar varios graus e quase nao se nota no dia a dia.
+     GELADO ..... maximo de 70%, minimo de 5%, sem turbo. Esfria mais, mas o PC fica mais lento em tarefas pesadas e em jogos. Pede
+                  confirmacao.
+  Arraste a barra e aperte Aplicar. A pagina mostra a temperatura do processador (e da placa de video, quando o PC informa), o uso,
+  a velocidade e dicas que de fato esfriam: base com ventoinhas (cooler) para notebook, limpar a poeira, pasta termica, limitar o FPS
+  e fechar programas pesados (com atalho para a pagina Processos).
+  O QUE ESPERAR (limites): 1) O Th Boost NAO liga nem controla a ventoinha; isso e do Windows e do fabricante do aparelho. Ele reduz o
+  calor que o processador produz, e o Windows aumenta a ventoinha sozinho antes de reduzir a velocidade. 2) Muda o plano de energia do
+  Windows e por isso PRECISA DE ADMINISTRADOR; vale so NA TOMADA (na bateria nada muda). 3) Nao da para prometer quantos graus baixam:
+  depende do aparelho. Se o PC esquenta demais mesmo no Fresco, o problema costuma ser poeira ou pasta termica seca. 4) A temperatura
+  vem do que o Windows informa: em alguns computadores aparece aproximada (zona termica da placa-mae, que em certos PCs acompanha o
+  processador e em outros fica parada) e em outros nao aparece. 5) Se voce usa os perfis Desempenho ou Maximo da pagina Processador,
+  escolher um nivel de resfriamento troca esse perfil (so um perfil de CPU fica ligado por vez). A pagina Processador reconhece Fresco
+  e Gelado e o botao "Voltar ao padrao" de la tambem desfaz.
+- Fora o que voce ligar nas barras e botoes novos, nada mudou no que o programa faz com o seu PC.
+
+NOVIDADES DA v8.7
+- FAIXA DE CARACTERISTICAS NA TELA INICIO (logo abaixo do painel grande "Th Boost"), com 4 blocos e icones animados:
+     +FPS ................ "Mais desempenho em seus jogos"  -> abre a pagina Jogos (otimizar antes de jogar e ajustes de FPS).
+     -INPUT LAG .......... "Menos travamentos e stutter"    -> abre Mouse e Precisao (opcoes que atrapalham a mira e a digitacao).
+     SISTEMA LEVE ........ "Windows otimizado e responsivo" -> abre Otimizar tudo.
+     AJUSTES AVANCADOS ... "CPU, GPU, memoria, servicos e BIOS" -> abre a Otimizacao Extrema. Cada palavra tambem e um
+                           atalho: CPU (Processador), GPU (GPU e NVIDIA), memoria (Memoria RAM), servicos (Servicos).
+  Sobre a BIOS: o Th Boost GUIA voce passo a passo (por exemplo, para ligar o perfil XMP/DOCP/EXPO da memoria) e pode
+  reiniciar o PC direto na BIOS, mas NAO grava nada na BIOS. Isso so e feito por voce, dentro da propria BIOS.
+  A faixa se adapta ao tamanho da janela (4 blocos, 2 por linha ou 1 por linha). Com "Modo leve" ligado ou com "Reduzir
+  animacoes" do Windows, os icones ficam parados.
+- A MESMA FAIXA TAMBEM APARECE NA OTIMIZACAO EXTREMA / SUPREMA (logo abaixo do painel grande). La, o bloco AJUSTES AVANCADOS nao
+  muda de pagina: ele rola ate a lista do que a otimizacao ajusta. CPU, GPU, memoria, servicos e BIOS continuam sendo atalhos.
+- PAGINA MOUSE E PRECISAO REFEITA (em duas colunas, com o cartao preto do mouse na direita e o nome do mouse no canto de cima):
+     * RECONHECE A MARCA E O MODELO do mouse (USB, sem fio com receptor ou Bluetooth) e mostra uma imagem dele. O Th Boost le o que
+       o proprio mouse informa ao Windows (fabricante, produto e os codigos VID:PID). Nada e gravado no mouse.
+     * O QUE ESPERAR (limites): 1) alguns mouses nao informam o modelo ao Windows. Os sem fio com receptor (como Logitech Unifying e
+       Lightspeed) aparecem so como "USB Receiver": o Th Boost mostra a marca e voce escolhe o modelo clicando no nome do mouse (ou em
+       "Nao e esse? Escolher"). Ele lembra da escolha neste computador. 2) A imagem e uma ILUSTRACAO (esportivo, ergonomico ou simples)
+       na cor da marca e com o nome da marca: o programa nao traz fotos de produtos. 3) O reconhecimento foi testado com respostas
+       simuladas do Windows. Se algum mouse seu aparecer com nome errado, use "Escolher".
+     * Linhas com ATIVADO / DESLIGADO ao lado de cada ajuste:
+          Mira precisa (sem aceleracao) .... tira o "Aprimorar precisao do ponteiro".
+          Suspensao de USB desligada ....... a suspensao seletiva de USB deixa de desligar a porta do mouse para economizar energia.
+                                             Precisa de Administrador. Em notebook gasta um pouco mais de bateria. Da para desfazer.
+          Velocidade do cursor ............. de 1 a 20; o botao Padrao volta para 10 (o padrao do Windows).
+     * PERFIL DE MOUSE COMPETITIVO (botao Selecionar): liga de uma vez a mira sem aceleracao, a velocidade 10/20 e o USB sem
+       suspensao. Desligar devolve o que era antes, inclusive a velocidade que voce tinha.
+     * TESTE DE MOUSE: mede a taxa de atualizacao (Hz) mexendo o mouse em circulos por 5 segundos e conta os cliques de cada botao,
+       avisando de "clique duplo falso" (dois cliques com menos de 35 milissegundos no mesmo botao). A taxa e uma ESTIMATIVA feita pela
+       janela do programa: mexer devagar ou com o PC ocupado baixa o numero.
+- Fora a suspensao de USB (que so liga quando voce pede) e o perfil competitivo, nada mudou no que o programa faz com o seu PC.
+
+NOVIDADES DA v8.6
+- REDUZIR PROCESSOS CORRIGIDO (o numero aumentava +3 ou +4, ou ficava igual). Havia duas causas:
+     1) O botao contava os processos ANTES de criar o ponto de restauracao. O ponto de restauracao do Windows
+        abre uns processos (PowerShell, VSS, WMI, srtasks) que ficam um tempo no PC, e eles entravam so na contagem
+        do "depois": dava +3 ou +4 mesmo sem o botao ter feito nada de errado. Agora o ponto de restauracao vem
+        PRIMEIRO, o Th Boost espera esses processos assentarem e so entao conta o "antes" (e o "depois" e contado nas
+        mesmas condicoes). A tela avisa isso no resultado.
+     2) Ele so fechava uma lista pequena de ajudantes (atualizador do Google, Java, Adobe...). Se o seu PC nao tinha
+        isso aberto, nao havia nada para reduzir e o numero ficava igual.
+  O que o botao faz agora, nesta ordem: ponto de restauracao, conta os processos, para apps em segundo plano,
+  desliga servicos (e PARA os que ja estavam desligados no registro mas continuavam rodando), extras opcionais,
+  fecha ajudantes e atualizadores, fecha launchers/nuvem/chats (opcoes abaixo) e confere o resultado. Se algo que
+  ele fechou reabrir sozinho, ele fecha de novo uma vez e avisa qual foi (para nao reabrir, tire da pagina Inicializacao).
+- DUAS OPCOES NOVAS no Reduzir processos (pagina PROCESSOS, em "Extras"):
+     "Fechar launchers e nuvem que estao abertos" (LIGADA de inicio): Steam, Epic, Battle.net, EA, Ubisoft, GOG,
+        Riot Client, Adobe Creative Cloud, OneDrive, Dropbox e parecidos. Cada um costuma ter de 3 a 10 processos.
+     "Fechar tambem chats e musicas abertos" (DESLIGADA de inicio): Discord, Spotify, Teams, Telegram, WhatsApp, Zoom.
+        Fica desligada porque uma chamada de voz ou reuniao em andamento cai quando o programa fecha.
+  Protecoes: o programa que esta na FRENTE (o que voce esta usando) nunca e fechado; um launcher que esta com um
+  jogo aberto (por exemplo o Riot Client com o VALORANT rodando) nunca e fechado; e se ha um jogo da sua lista rodando,
+  nenhum launcher e fechado. O jogo, o antitrapaca, antivirus, drivers, navegadores e o Windows continuam intocaveis.
+  O resultado mostra "Fechei: ..." e "Deixei abertos de proposito: ..." com o motivo. Os programas fechados voce abre
+  de novo normalmente (nada e desinstalado).
+- O RESULTADO FICOU MAIS HONESTO: mostra quanto caiu ("-18"), o que abriu de novo durante a tarefa quando o numero nao
+  cai, e quais programas SEUS ainda tem varios processos abertos (o botao nao fecha esses sozinho porque pode haver
+  algo seu sem salvar; fechando pela lista da pagina, o numero cai).
+- AVISO: o "Host de Servico" (svchost.exe) continua so caindo de vez DEPOIS de reiniciar o PC (regra do Windows).
+- Janela bem estreita: o cabecalho (relogio) nao estoura mais para o lado.
+
+NOVIDADES DA v8.5
+- OVERCLOCK DA PLACA DE VIDEO, de 0 a 150% (pagina GPU & NVIDIA). Uma barra so sobe tres coisas juntas: o clock do
+  nucleo, o clock da memoria e o limite de potencia. Ao mexer na barra aparece, antes de aplicar, quanto cada um vai ser.
+     0%   = padrao da placa. A barra SEMPRE comeca em 0% quando o programa abre.
+     100% = nucleo +100 MHz, memoria +325 MHz, potencia a 2/3 do caminho ate o maximo da placa.
+     150% = o maximo que o Th Boost aplica: nucleo +150 MHz, memoria +500 MHz e potencia no teto que a PROPRIA
+            PLACA informa. Acima de 100% o programa pede confirmacao.
+  IMPORTANTE: placa de video nao aguenta "150% de clock". A barra e uma escala do que e seguro tentar, e cada valor
+  fica limitado ao que a placa e o driver permitem. Se sua placa aceitar menos, a barra usa menos.
+  Seguranca: nada fica gravado na placa (reiniciar o PC volta ao padrao); o Th Boost zera sozinho ao FECHAR e ao ABRIR
+  (se da vez anterior o programa fechou do nada com o overclock ligado); se a placa passar de 88 graus ele desliga
+  sozinho e volta a 0%; com 83 graus ou mais a tela avisa que esta esquentando. Se o jogo ou o Windows travar com
+  overclock, reinicie o PC: volta ao normal. Precisa de Administrador e de placa NVIDIA com driver recente (a
+  biblioteca nvml.dll vem junto com o driver). Em alguns notebooks a placa nao aceita ajuste de clock: o programa avisa
+  e usa so o que ela aceita. Placas AMD e Intel nao sao mexidas (use o programa do fabricante).
+  Se o overclock estiver ligado e voce fechar o Th Boost pelo "Encerrar Th Boost.bat" ou pelo X (sem segundo plano),
+  ele volta a 0%. Em segundo plano, o overclock continua ligado e o vigia de temperatura continua funcionando.
+- PROCESSADOR (nova pagina, menu OTIMIZACAO): perfis de desempenho da CPU - Padrao do Windows, Desempenho e Maximo.
+  Mudam como o Windows usa o processador (velocidade minima, nucleos sempre acordados, turbo agressivo, preferencia
+  por desempenho e ventoinha ativa) no plano de energia que estiver ativo, so na tomada. Antes de mudar, o Th Boost guarda
+  os valores originais; "Voltar ao padrao" devolve exatamente eles (mesmo se voce trocou de plano no meio). O perfil
+  Maximo pede confirmacao (mais calor, ventoinha mais alta, mais consumo). A pagina tambem mostra o processador,
+  o clock de agora e os valores atuais do plano.
+  O CLOCK REAL da CPU (overclock de verdade, multiplicador) so se muda na BIOS da placa-mae, e so em processadores
+  destravados: nenhum programa do Windows faz isso com seguranca, entao o Th Boost nao mexe nisso (igual a RAM).
+  O limite de CPU para programas em segundo plano continua na pagina PROCESSOS.
+
+NOVIDADES DA v8.4
+- TODOS OS JOGOS DO PC (pagina JOGOS > Biblioteca). Antes so aparecia o que era da Steam e da Epic.
+  Agora o Th Boost procura em todos estes lugares e junta numa lista so, sem repetir:
+     Steam e Epic Games; Riot (VALORANT, League of Legends...); Roblox (inclusive Bloxstrap/Fishstrap);
+     GTA RP (FiveM e RAGE MP); GTA V e Red Dead (Rockstar); Ubisoft; EA; GOG; Xbox / Microsoft Store;
+     Minecraft; jogos da Battle.net e de outras empresas de jogos; programas instalados em pastas
+     "Games" ou "Jogos"; e jogos que o proprio Windows (Game Bar) ja reconheceu neste PC.
+  Launchers e programas que nao sao jogo (Steam, Epic, Riot Client, Discord, Chrome, antitrapaca,
+  redistribuiveis...) ficam de fora. O Th Boost so LE o computador para montar a lista: nada e mudado.
+  Cada jogo ganha a capa (Steam) ou o icone do proprio programa, e todos funcionam com
+  "Otimizar e jogar", Modo automatico e FPS On.
+  Observacoes: o Roblox abre pelo site (clique em Jogar la e o Th Boost ja vigia o programa do jogo);
+  jogos da Xbox/Loja abrem pelo proprio Windows; o botao "Jogar" do VALORANT abre pelo Riot Client.
+- ADICIONAR JOGO: se algum jogo nao apareceu, clique em "Adicionar jogo" (card Biblioteca), escolha o
+  programa dele (o arquivo .exe) e ele entra na lista, com todos os recursos.
+- TIRAR DA LISTA: passe o mouse no jogo e clique no X do canto. Se foi detectado sozinho, ele fica escondido
+  e voce traz de volta em "Mostrar os que tirei"; se foi um que voce adicionou, ele e apagado da lista.
+  O X nunca apaga o jogo do computador, so tira da lista do Th Boost.
+- LAPIS PARA MUDAR O NOME: embaixo da logo, ao lado de "Ola, ...", tem um lapis. Clique, digite o nome
+  (ate 24 letras) e aperte Enter (Esc cancela). O nome fica guardado. Se voce nunca escolheu, o Th Boost usa o
+  nome do usuario do Windows daquele computador (antes aparecia sempre "Thiago", em qualquer PC).
+  Apagando o nome e confirmando, volta ao nome do Windows.
+
+NOVIDADES DA v8.3
+- LIMITE DE CPU (a barrinha, na pagina PROCESSOS): voce escolhe de 10% a 90% e liga. Os programas que
+  ficam em SEGUNDO PLANO (navegador, nuvem, atualizadores, launchers e programas comuns), todos JUNTOS,
+  passam a usar no maximo esse tanto da CPU. E um limite do proprio Windows (teto de CPU por "objeto de
+  trabalho"), nao enfeite: o resto da CPU sobra para o jogo e para o que voce esta usando.
+  Fica sempre de fora: o programa que voce esta usando (o limite pausa sozinho enquanto voce usa um
+  programa limitado e volta quando troca de janela), jogos (da lista do Th Boost e os instalados nas pastas
+  comuns de jogos), Windows, antivirus, drivers, chat e reunioes e o proprio Th Boost.
+  Programas que abrem depois entram sozinhos. O que o Windows nao deixa limitar (como abas protegidas do
+  navegador) ganha so prioridade baixa. Desligando a barrinha, ou fechando o Th Boost, tudo volta ao normal.
+  Precisa do Windows 8 ou mais novo. Se algo em segundo plano estiver baixando ou convertendo, vai demorar mais.
+- REDUZIR PROCESSOS mais claro: o Th Boost guarda quantos processos havia na primeira vez e mostra
+  "voce tinha 143, hoje tem 98 (-45)" mesmo depois de reiniciar. Espera o Windows terminar de fechar os
+  servicos antes de contar. Quando o numero nao cai mais, diz o MOTIVO (sem Administrador, falta reiniciar
+  para juntar os servicos do Windows, Windows antigo, PC ja enxuto) e tem o botao "Reiniciar agora".
+  Lembrete: o grosso da queda (os "Host de Servico", svchost.exe) so acontece DEPOIS de reiniciar o PC.
+- O VERMELHO VOLTOU (o cinza da v8.2 saiu). Logo e icone em vermelho de novo: troque tambem o "Th Boost.ico".
+
+NOVIDADES DA v8.1.1
+- "OLA, ..." embaixo da logo Th Boost, no canto de cima do menu (a partir da v8.4 o nome muda pelo lapis).
+- Janela bem estreita: a logo do menu nao some mais.
+
+NOVIDADES DA v8.1
+- MEMORIA RAM (novo, menu OTIMIZACAO): mostra quanta RAM voce tem, o tipo (DDR3, DDR4 ou DDR5), a
+  velocidade em que ela esta rodando e a velocidade que o seu kit entrega, pente por pente.
+  Avisa quando a memoria roda ABAIXO do kit (o caso mais comum: o PC liga a RAM na velocidade basica
+  ate voce ativar o perfil XMP/DOCP/EXPO), quando ha so 1 pente (canal unico, perde ate metade da
+  largura de banda) e quantos slots estao livres.
+  IMPORTANTE - COMO FUNCIONA O CLOCK DA RAM: o clock da memoria so pode ser mudado na BIOS da placa-mae.
+  Nenhum programa do Windows consegue fazer isso com seguranca (quem promete esta mentindo ou
+  arriscando o seu PC). Por isso o Th Boost faz o que e possivel: diagnostica, explica o passo a
+  passo (com a tecla da BIOS da marca da sua placa) e tem o botao "Reiniciar e abrir a BIOS",
+  que reinicia em 30 segundos direto na tela da BIOS (da para cancelar). La voce so escolhe
+  XMP / DOCP / EXPO > Perfil 1, salva (F10) e volta ao Windows; depois aperte "Ler de novo" para
+  ver a velocidade nova. E o perfil que o proprio fabricante da memoria garante, nao e overclock manual.
+  Esse botao precisa de Administrador e de PC com UEFI (a maioria dos PCs de 2012 para ca); se nao
+  funcionar, o programa avisa e mostra a tecla (Del, F2...) para voce apertar ao ligar o PC.
+  Se o PC nao ligar ou der tela azul depois de ativar o perfil, entre na BIOS e volte para Auto
+  (ou limpe a CMOS): a memoria dessa placa nao aguenta aquela velocidade.
+  A pagina tambem tem "Testar a memoria" (Diagnostico de Memoria do Windows) e "Liberar a RAM agora".
+- DASHBOARD: agora avisa quando a memoria roda abaixo do kit ou em canal unico.
+- O aviso "NOVO" saiu do menu (a lista lateral ficou mais limpa).
+
+NOVIDADES DA v8.0
+- PROGRAMA TODO EM VERMELHO e LOGO NOVA: um "T" cromado com anel e faiscas
+  (na janela, no icone do atalho e na bandeja).
+
+- MENU EM GRUPOS: PRINCIPAL, OTIMIZACAO, MANUTENCAO e PROGRAMA. Clique no nome do grupo para
+  fechar ou abrir (o programa lembra).
+
+- DASHBOARD (novo): uma nota de 0 a 100 para o seu PC, com 8 categorias (ajustes, inicializacao,
+  espaco em disco, memoria, energia, processos, preparo para jogos e seguranca dos dados) e uma lista
+  "O que fazer agora" com botoes que levam direto ao que resolve cada ponto.
+
+- OTIMIZACAO EXTREMA agora tem DOIS NIVEIS (botao EXTREMA / SUPREMA no topo da pagina):
+    EXTREMA  = o de sempre (limpeza profunda, ajustes seguros, inicializacao enxuta, energia maxima).
+    SUPREMA  = tudo da Extrema e mais:
+       - limpeza mais funda (registros do Windows com mais de 30 dias, pacotes de driver ja instalados
+         da NVIDIA e AMD, cache da Loja, da Adobe e do OneDrive);
+       - desliga servicos que quase ninguem usa (telefone, carteira digital, registro remoto,
+         sincronizacao por usuario, descoberta UPnP);
+       - visual do Windows no modo desempenho e, com 16 GB de RAM ou mais, compressao de memoria desligada;
+       - plano de energia "Th Boost Suprema" (processador sempre no maximo, USB e placa de video
+         sem economia - so na tomada) e seus jogos na placa de video forte;
+       - opcoes extras: apps inuteis do Windows e desligar a indexacao de arquivos (risco medio).
+    Tudo com ponto de restauracao antes e botao DESFAZER depois.
+
+- JOGOS - "OTIMIZAR ANTES DE JOGAR" (novo): um botao e o Th Boost
+    fecha o que pesa em segundo plano, libera a RAM, liga o plano de desempenho, liga os ajustes de
+    FPS do Windows (Game Bar/Game DVR fora do caminho, prioridade de jogos, mouse sem aceleracao,
+    rede sem limite), escolhe a placa de video forte para o jogo, pausa o Windows Update e a
+    indexacao e da prioridade ao jogo. Quando a sessao termina, ele DEVOLVE tudo ao normal.
+    Cada jogo da sua lista tem o botao "Otimizar e jogar". Tem tambem o Modo automatico (otimiza sozinho
+    quando um jogo da lista abre), o Modo FPS On, o monitor de FPS e uma lista de ajustes de FPS que voce
+    liga e desliga um por um, cada um com a explicacao do que faz e o risco.
+    Ele tambem avisa quando o monitor aceita mais Hz do que o PC esta usando (muita gente joga a 60 Hz
+    em monitor de 144 Hz sem saber).
+
+- PROCESSOS (novo): mostra quantos processos estao rodando, onde esta a memoria e o botao
+  "REDUZIR PROCESSOS": cria ponto de restauracao, fecha ajudantes e atualizadores que ninguem usa,
+  para apps em segundo plano, desliga servicos que pesam e - por padrao - JUNTA OS SERVICOS DO WINDOWS
+  EM MENOS PROCESSOS. Esse ultimo passo e o que mais derruba o numero que o Gerenciador de Tarefas mostra
+  (a maior parte dos processos de um PC com 16 GB sao os "Host de Servico", o svchost.exe), mas SO VALE
+  DEPOIS DE REINICIAR. A pagina mostra uma estimativa de quanto deve cair e, no fim, quanto caiu agora
+  e quanto deve cair depois do reinicio. Tem tambem a lista dos programas rodando (fechar um por um),
+  a lista de servicos de programas instalados ("deixar manual") e o botao Desfazer.
+  O numero de processos e contado igual ao Gerenciador de Tarefas.
+
+- CORRECOES (novo): atalhos para os reparos que mais resolvem problemas (SFC, DISM, verificar disco,
+  consertar o Windows Update, reconstruir icones e miniaturas, rede e outros), cada um explicando
+  o que faz, quanto demora e se precisa reiniciar. E links para o site OFICIAL dos fabricantes
+  (DirectX, Visual C++, .NET, drivers). O Th Boost so abre a pagina; nao baixa nem instala nada.
+
+- BACKUP (novo): copia Documentos, Area de Trabalho, Imagens etc. para um pendrive ou HD externo (so copia o
+  que mudou e NUNCA apaga nada no destino), restaura do backup, cria Ponto de Restauracao,
+  guarda uma copia dos drivers e dos valores originais do Th Boost.
+
+- FERRAMENTAS (novo): lista de programas instalados (abre o desinstalador do proprio programa),
+  analise de espaco em disco (so le, nao apaga) e atalhos para ferramentas do Windows.
+
+COMO O FPS MELHORA (SEM PROMESSA MAGICA)
+   Os ajustes tiram trabalho e atraso do Windows enquanto voce joga: menos coisa rodando em segundo plano,
+   mais prioridade para o jogo, processador sempre pronto, mouse e rede sem atraso, jogo na placa de video
+   certa. O ganho DEPENDE DO SEU PC: em PC fraco ou cheio de programas abertos costuma ser sentido
+   (menos travadas); em PC ja limpo pode ser pequeno. O Th Boost nao aumenta a potencia da sua placa de video
+   e nao faz milagre. Atualizar o driver de video e fechar o navegador antes de jogar tambem ajudam.
+
+O QUE O PROGRAMA NAO FAZ DE PROPOSITO
+- Nao apaga senhas, cookies, historico, documentos, fotos ou jogos. So cache e lixo.
+- Nao mexe em drivers, antivirus nem no registro "por limpeza".
+- Nao apaga o Prefetch nem o cache de shaders dos jogos (apagar deixa o PC MAIS lento na proxima vez).
+- Nao fecha antivirus, drivers, navegadores nem processos do Windows pelo "Reduzir processos". Launchers, nuvem e chats
+  so sao fechados se a opcao estiver ligada, e nunca o que esta na frente nem um launcher com jogo aberto.
+- Nao baixa nem instala nada sozinho e nao compra nada.
+- Nao liga nem controla a ventoinha, e nao transforma teclado comum em teclado magnetico (isso e do hardware).
+- Nao mexe na velocidade da RAM por conta propria (so a BIOS faz isso) e nao inclui "turbinadores de RAM",
+  "limpadores de registro" nem ajustes de timer/HPET, que nao ajudam e podem atrapalhar.
+
+IMPORTANTE (LEIA)
+- Para o efeito completo, abra pelo atalho como ADMINISTRADOR. Sem isso parte dos ajustes de sistema
+  (servicos, energia, rede) e pulada e o programa avisa na tela.
+- Esta versao foi testada num SIMULADOR de Windows, nao em varios PCs reais. Por isso existem o
+  ponto de restauracao e os botoes Desfazer. Na primeira vez, rode com o PC ligado na tomada, sem
+  nada importante aberto, e depois reinicie.
+- Fechar programas (Processos e Otimizar antes de jogar) faz perder o que nao foi salvo neles. Salve antes.
+- "Juntar os servicos do Windows" e "Desligar a indexacao" sao de RISCO MEDIO: se um servico travar, pode
+  derrubar outros do mesmo grupo, e a busca do menu Iniciar fica mais lenta. Da para desfazer.
+- "Limpar componentes antigos do Windows" (Windows.old/DISM) NAO tem volta e demora alguns minutos.
+- Os servicos e processos "por usuario" so somem de vez depois de REINICIAR o PC.
+- Em notebooks, o plano de energia maximo vale so na tomada.
+
+COMO FUNCIONA O DESFAZER
+Antes de mudar qualquer valor do Windows, o Th Boost guarda o original no arquivo
+ajustes_backup.json (na pasta do programa). Desligar o ajuste devolve exatamente o que estava.
+NAO apague o ajustes_backup.json se ainda tiver ajustes ligados. Antes dos ajustes em lote e do
+Debloat ele tambem tenta criar um Ponto de Restauracao do Windows.
+Em Backup > "Configuracoes do Th Boost" voce guarda uma copia desse registro junto com o backup.
+Ajustes de sistema (servicos, energia, rede, HKLM) precisam do Administrador: abra pelo atalho.
+
+PASTAS E ARQUIVOS CRIADOS
+- ui_perfil            : dados da janela do aplicativo (pode apagar, ela e recriada)
+- capas                : imagens dos jogos (capas da Steam e icones dos programas)
+- ajustes_backup.json  : valores originais do Windows (para desfazer)
+- mouse_fotos          : (em %LOCALAPPDATA%\ThBoost) as fotos de mouse que voce guardou; so ficam neste computador
+- th_boost_config.json : configuracoes do programa (segundo plano, opcoes, ultimo backup, seu nome,
+                         jogos adicionados e tirados da lista, perfil da CPU e aviso de overclock ligado)
+
+SEGURANCA
+O painel so funciona dentro do seu computador (127.0.0.1) e cada abertura usa uma chave aleatoria.
+Nenhum outro site ou computador consegue mandar comandos para ele. Tudo que a tela envia e
+conferido antes de mexer no Windows (so ajustes e apps da lista do programa sao aceitos).

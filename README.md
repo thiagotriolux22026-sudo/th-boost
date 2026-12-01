@@ -1,14 +1,23 @@
 # Th Boost
 
-Painel de otimização e monitoramento para Windows (preto e azul, ou a cor que você escolher). Versão atual: **v9.6**.
+Painel de otimização e monitoramento para Windows (preto e azul, ou a cor que você escolher). Versão atual: **v10.0**.
 
 ## Como baixar (em qualquer computador, sem login)
 
 1. Clique neste link para baixar o ZIP pronto:
-   **[⬇ Baixar o Th Boost v9.6](https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v9.6.zip)**
-   (endereço: https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v9.6.zip)
-2. Clique com o botão direito no arquivo baixado e escolha **Extrair para "Th-Boost-v9.6\"**.
+   **[⬇ Baixar o Th Boost v10.0](https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v10.0.zip)**
+   (endereço: https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/Th-Boost-v10.0.zip)
+2. Clique com o botão direito no arquivo baixado e escolha **Extrair para "Th-Boost-v10.0\"**.
 3. Abra a pasta e leia o **LEIAME.txt** (ele explica tudo com calma).
+
+## Novidades da v10.0 — a versão que otimiza de verdade
+
+- **"Otimizar tudo" otimiza de verdade:** cria um ponto de restauração, fecha o que roda escondido à toa, **aplica os ajustes seguros do Windows** (Game DVR, telemetria, anúncios, efeitos pesados, serviços inúteis, Game Bar), tira atualizadores da inicialização, apaga temporários e lixo do Windows, tira os freios do processador e acerta a energia. No fim mostra o **antes e depois real** (ajustes, lixo apagado, processos, RAM livre). Tudo pode ser desfeito em **Desfazer tudo** (página da Otimização Extrema).
+- **Notebook não superaquece mais:** as versões antigas travavam o processador do notebook em 100% com turbo agressivo; ele esquentava e cortava a própria velocidade. Agora o notebook usa o modo **Melhor desempenho** do Windows e o plano antigo é consertado sozinho ao abrir.
+- **Aviso de freio puxado:** se o perfil Fresco/Gelado ou um limite de CPU baixo ficou ligado, a página Início avisa e tem o botão **Tirar os freios**.
+- **Jogos sem travadinhas:** prioridade "Acima do normal" (a "Alta" roubava tempo do áudio, do mouse e do driver); placa NVIDIA lida direto pelo driver (sem abrir o `nvidia-smi.exe` a cada 1,5 s); painel mais leve durante o jogo; limite de CPU mínimo de 25%.
+- **Menos coisa que piorava o PC:** a limpeza não apaga mais cache de shader/GPU dos navegadores, Discord e Steam; a Extrema não zera mais o `SystemResponsiveness` (estalo no áudio); a Suprema não desliga mais a compressão de memória sozinha.
+- **Visual:** transições entre páginas, cartões que aparecem ao rolar, sons curtos de clique e de conclusão, números do resultado entrando um a um.
 
 ## Novidades da v9.6
 

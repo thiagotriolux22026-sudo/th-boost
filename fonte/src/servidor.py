@@ -276,7 +276,7 @@ def _rodar_ps(roteiro, prefixo, extra_env, oculto=True):
         return None
 
 
-VERSAO = "v9.6"
+VERSAO = "v10.0"
 PORTA = 0
 TOKEN = secrets.token_urlsafe(24)
 TRAVA = threading.Lock()
@@ -343,6 +343,12 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         time.sleep(4)  # deixa a lista de jogos e o resto carregarem
         try:
             self.sessao_retomar()
+        except Exception:
+            pass
+        try:  # v10: notebooks com o plano Extremo/Suprema antigo são consertados sozinhos ao abrir
+            texto = corrigir_plano_notebook()
+            if texto:
+                self.msg(texto)
         except Exception:
             pass
 
@@ -412,7 +418,7 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
 
     def _vigiar_aj(self):
         while not self.fechando:
-            time.sleep(4)
+            time.sleep(8 if self.mon.jogando else 4)  # v10: durante o jogo confere menos vezes
             if not self.ocioso:
                 self.atualizar_aj()
 
@@ -554,7 +560,7 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
             "stats": dict(self.stats), "auto_jogo": bool(CONFIG.get("auto_jogo")),
             "hist": hist, "serie": {k: list(v) for k, v in self.serie.items()},
             "aj": self.aj, "mouse_vel": self.mouse_vel,
-            "segundo_plano": CONFIG["segundo_plano"],
+            "segundo_plano": CONFIG["segundo_plano"], "freios": self.freios(),
             "atu": self.atu_snapshot(), "at": self.at_snapshot(),
         })
         return a
@@ -647,7 +653,9 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         return liberar_ram()[1]
 
     def t_plano(self):
-        return plano_para_jogar()[0]
+        conserto = corrigir_plano_notebook()  # v10: desfaz o plano "fritando" o processador de notebooks
+        texto = plano_para_jogar()[0]
+        return (conserto + " " + texto).strip() if conserto else texto
 
     def t_dns(self):
         cod, _ = executar(["ipconfig", "/flushdns"])
@@ -671,47 +679,171 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
 
     # ----- otimização com passos -----
 
+    # ----- v10: "Otimizar tudo" de verdade -----
+    # Antes: só apagava cache de navegadores e programas (que eles recriam na hora, deixando tudo MAIS lento depois),
+    # tentava "liberar RAM" (que quase sempre não fazia nada) e trocava o plano de energia. Nenhum ajuste do Windows
+    # era aplicado. Agora: mede o PC, aplica os ajustes seguros e recomendados de verdade, tira lixo de verdade (não
+    # cache útil), fecha o que roda escondido à toa, tira atualizadores da inicialização, acerta a energia e mede de
+    # novo para mostrar o resultado real. Tudo o que muda no Windows entra no "Desfazer tudo".
+
+    def _ot_ajustes(self, ctx):
+        """Aplica os ajustes recomendados (risco baixo). Devolve o texto do passo."""
+        itens = [a for a in CATALOGO if a.rec and a.risco == "baixo" and a.id not in OT_PULAR and a.disponivel()]
+        adm = e_admin()
+        feitos = ja = sem_adm = falhas = 0
+        for a in itens:
+            try:
+                est = a.estado()
+            except Exception:
+                est = None
+            if est is None:
+                continue
+            if est is True:
+                ja += 1
+                continue
+            if a.precisa_admin and not adm:
+                sem_adm += 1
+                continue
+            try:
+                a.ligar()
+                ok = a.estado() is True
+            except OSError:
+                ok = False
+            if ok:
+                feitos += 1
+                ctx["ajustes"].append(a.id)
+            else:
+                falhas += 1
+        ctx["ajustes_n"] = feitos
+        ctx["ajustes_ja"] = ja
+        self.atualizar_aj()
+        partes = [f"{feitos} ajuste(s) aplicado(s)"]
+        if ja:
+            partes.append(f"{ja} já estava(m) certo(s)")
+        if sem_adm:
+            partes.append(f"{sem_adm} precisa(m) de Administrador")
+        if falhas:
+            partes.append(f"{falhas} o Windows não aceitou")
+        return ", ".join(partes) + "."
+
+    def _ot_inicio(self, ctx):
+        feitos = []
+        for i in [i for i in listar_inicio() if i["ligado"] and INICIO_LEVE.match(i["nome"])]:
+            try:
+                definir_inicio(i["id"], False)
+                feitos.append(i)
+            except OSError:
+                pass
+        ctx["inicio"] = [i["id"] for i in feitos]
+        if not feitos:
+            return "Nenhum atualizador ou programa inútil abrindo com o Windows."
+        return "Não abrem mais com o Windows: " + ", ".join(i["nome"] for i in feitos[:5]) + (
+            f" e mais {len(feitos) - 5}." if len(feitos) > 5 else ".")
+
+    def _ot_processos(self, ctx):
+        nomes = fechar_dispensaveis()
+        ctx["fechados"] = nomes
+        return ("Fechei: " + ", ".join(nomes) + ".") if nomes else "Nada pesado rodando escondido."
+
+    def freios(self):
+        """v10: o que está segurando o desempenho por escolha antiga (a tela mostra um aviso com botão para tirar)."""
+        f = []
+        nivel = (CONFIG.get("cpu_perfil") or {}).get("nivel")
+        if nivel in ("fresco", "gelado"):
+            f.append({"id": "perfil", "texto": f"Perfil “{NOMES_CPU[nivel]}”: processador limitado e sem turbo"})
+        ligado, pct = self._cpu_cfg()
+        if ligado and pct < 40:
+            f.append({"id": "limite", "texto": f"Limite de CPU em {pct}% para os programas em segundo plano"})
+        return f
+
+    def _ot_freios(self, ctx=None):
+        partes = []
+        nivel = (CONFIG.get("cpu_perfil") or {}).get("nivel")
+        if nivel in ("fresco", "gelado"):
+            if e_admin():
+                self.t_cpu_perfil_definir("padrao")
+                partes.append(f"Perfil “{NOMES_CPU[nivel]}” desligado: o processador voltou a usar 100% e o turbo.")
+                conserto = corrigir_plano_notebook()  # os valores "de antes" podem ser os do plano antigo que esquentava
+                if conserto:
+                    partes.append(conserto)
+            else:
+                partes.append(f"O perfil “{NOMES_CPU[nivel]}” limita o processador; abra como Administrador para tirar.")
+        ligado, pct = self._cpu_cfg()
+        if ligado and pct < 40:
+            self.t_cpu_definir(False, pct)
+            partes.append(f"Limite de CPU de {pct}% desligado (deixava navegador e Discord travando).")
+        return " ".join(partes) or "Nenhum freio ligado: o processador está livre."
+
+    def _ot_restauracao(self, ctx):
+        if not e_admin():
+            return "Pulado (precisa de Administrador). O Desfazer do Th Boost continua valendo."
+        return ("Ponto de restauração do Windows criado." if ponto_restauracao()
+                else "O Windows já tem um ponto de hoje (ou a Proteção do Sistema está desligada). O Desfazer continua valendo.")
+
     def otimizar(self, titulo_fim="Otimização concluída"):
         if self.otim["ativo"] or self.ext["ativo"]:
             return self.msg("Já estou otimizando, aguarde.")
-        passos = [("Limpando temporários", lambda: self._limpar_texto("temp")),
-                  ("Limpando os navegadores", lambda: self._limpar_texto("nav")),
-                  ("Limpando caches de programas", lambda: self._limpar_texto("apps")),
-                  ("Limpeza do Windows", lambda: self._limpar_texto("win")),
-                  ("Liberando a RAM", self.t_ram),
-                  ("Plano de energia", self.t_plano),
-                  ("Limpando o DNS", self.t_dns)]
-        self.otim = {"ativo": True, "fracao": 0.04, "passo": "Começando...", "titulo": titulo_fim,
+        ctx = {"ajustes": [], "inicio": [], "gpu": [], "plano": None, "fechados": [], "ajustes_n": 0, "ajustes_ja": 0}
+        passos = [("Ponto de restauração", lambda: self._ot_restauracao(ctx)),
+                  ("Fechando o que roda escondido à toa", lambda: self._ot_processos(ctx)),
+                  ("Ajustes de desempenho do Windows", lambda: self._ot_ajustes(ctx)),
+                  ("Tirando atualizadores da inicialização", lambda: self._ot_inicio(ctx)),
+                  ("Apagando arquivos temporários", lambda: self._limpar_texto("temp")),
+                  ("Lixo do Windows (relatórios, despejos, atualizações)", lambda: self._limpar_texto("win")),
+                  ("Memória RAM", self.t_ram),
+                  ("Tirando os freios do processador", lambda: self._ot_freios(ctx)),
+                  ("Energia no modo certo", self.t_plano),
+                  ("Limpando o cache de DNS", self.t_dns)]
+        self.otim = {"ativo": True, "fracao": 0.03, "passo": "Medindo o PC...", "titulo": titulo_fim,
                      "passos": [{"nome": n, "estado": "pendente", "texto": "", "mb": 0.0} for n, _ in passos],
-                     "fim": self.otim.get("fim", 0), "mb": 0.0}
+                     "fim": self.otim.get("fim", 0), "mb": 0.0, "resumo": None}
         self.msg("Otimizando...")
 
         def tarefa():
             saidas, total = [], 0
+            try:
+                antes = self._medidas()
+            except Exception:
+                antes = {}
             for i, (nome, funcao) in enumerate(passos):
                 self.otim["passo"] = nome + "..."
-                self.otim["fracao"] = max(0.04, i / len(passos))
+                self.otim["fracao"] = max(0.03, i / len(passos))
                 self.otim["passos"][i]["estado"] = "rodando"
                 inicio = time.time()
                 b = 0
                 try:
                     r = funcao()
                     texto, b = r if isinstance(r, tuple) else (r, 0)
-                    estado = "ok"
+                    estado = "pulado" if texto.startswith("Pulado") else "ok"
                 except Exception as erro:
                     texto, estado = f"Erro: {erro}", "erro"
-                # cada passo fica à vista por um instante, para dar para acompanhar na tela
-                time.sleep(max(0.0, 0.6 - (time.time() - inicio)))
+                time.sleep(max(0.0, 0.3 - (time.time() - inicio)))  # só para a lista não piscar
                 saidas.append(texto)
                 total += b
                 self.otim["passos"][i].update({"estado": estado, "texto": texto, "mb": round(b / 1048576, 1)})
                 self.otim["mb"] = round(total / 1048576, 1)
                 self.otim["fracao"] = (i + 1) / len(passos)
+                if ctx["ajustes"] or ctx["inicio"]:
+                    try:
+                        self._ext_guardar(ctx)  # entra no "Desfazer tudo"
+                    except Exception:
+                        pass
+            try:
+                depois = self._medidas()
+            except Exception:
+                depois = {}
+            self.otim["resumo"] = {
+                "limpo_mb": round(total / 1048576, 1), "ajustes": ctx["ajustes_n"], "ajustes_ja": ctx["ajustes_ja"],
+                "inicio": len(ctx["inicio"]), "fechados": ctx["fechados"],
+                "processos": [antes.get("processos"), depois.get("processos")],
+                "ram_livre": [antes.get("ram_livre"), depois.get("ram_livre")],
+                "reiniciar": bool(ctx["ajustes_n"] or ctx["inicio"])}
             self.otim["passo"] = "Pronto para otimizar"
             self.otim["ativo"] = False
             self.otim["fim"] = self.otim.get("fim", 0) + 1
             self.estat_otimizacao(total / 1048576, "normal")
-            self.msg(f"{titulo_fim}: ~{tam_texto(total)} de lixo apagados · " + " · ".join(saidas[-3:]))
+            self.msg(f"{titulo_fim}: {ctx['ajustes_n']} ajuste(s), ~{tam_texto(total)} de lixo apagados, "
+                     f"{len(ctx['inicio'])} programa(s) fora da inicialização.")
 
         threading.Thread(target=tarefa, daemon=True).start()
 
@@ -784,6 +916,9 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         nome = dados.get("acao")
         if nome == "otimizar_tudo":
             self.otimizar()
+        elif nome == "tirar_freios":  # v10: botão do aviso "freios ligados"
+            self.msg("Tirando os freios do processador...")
+            self.em_fundo(self._ot_freios)
         elif nome == "ram":
             self.msg("Liberando a RAM...")
             self.em_fundo(self.t_ram)
@@ -1187,6 +1322,9 @@ class Nucleo(ExtremoMixin, JogosMixin, ManutencaoMixin, ProcessosMixin, Ferramen
         os._exit(0)
 
 
+OVERLAY_DESEMPENHO = "ded574b5-45a0-4f42-8737-46345c09c238"  # "Melhor desempenho" do controle deslizante de energia
+
+
 def plano_para_jogar():
     """v9.1: coloca um plano de energia de desempenho SEM desfazer escolhas da pessoa.
     Devolve (texto, guid do plano anterior para voltar depois ou None, estado 'ok'/'pulado'/'erro')."""
@@ -1207,6 +1345,13 @@ def plano_para_jogar():
     ativo = next((p for p in planos if p["ativo"]), None)
     if ativo and PLANO_BOM.search(ativo["nome"]):
         return f"O plano “{ativo['nome']}” já é de desempenho.", None, "ok"
+    if bat is not None and ativo and ativo["guid"] == PLANOS_CONHECIDOS["equilibrado"][0]:
+        # v10: em notebook o "Alto desempenho" deixa o processador no máximo o tempo todo: ele esquenta, a ventoinha
+        # grita e o próprio processador derruba a velocidade para não queimar (fica MAIS lento no jogo). O modo
+        # "Melhor desempenho" do Windows sobe a velocidade quando precisa e mantém o controle de calor do fabricante.
+        cod, _ = executar(["powercfg", "/overlaysetactive", OVERLAY_DESEMPENHO])
+        if cod == 0:
+            return "Notebook na tomada: modo de energia “Melhor desempenho” ligado (sem superaquecer).", None, "ok"
     txt = ativar_plano("alto")
     if "ativado" in txt:
         return txt, (ativo["guid"] if ativo else PLANOS_CONHECIDOS["equilibrado"][0]), "ok"
@@ -1316,7 +1461,9 @@ class Manipulador(BaseHTTPRequestHandler):
                     continue
                 self.wfile.write(("data: " + corpo + "\n\n").encode("utf-8"))
                 self.wfile.flush()
-                time.sleep(1.0)
+                # v10: durante o jogo (e sem otimização rodando) a tela se atualiza a cada 3 s: sobra CPU para o jogo
+                jogando = NUCLEO.mon.jogando and not (NUCLEO.otim["ativo"] or NUCLEO.ext["ativo"])
+                time.sleep(3.0 if jogando else 1.0)
         except (OSError, ValueError):
             pass
         finally:
@@ -1393,7 +1540,11 @@ def abrir_janela(url):
         try:
             subprocess.Popen([exe, f"--app={url}", f"--user-data-dir={perfil}", "--window-size=1280,800",
                               "--no-first-run", "--no-default-browser-check", "--disable-sync",
-                              "--disable-features=Translate,msEdgeSidebar"],
+                              # v10: a janela do painel não precisa de extensões, atualizador de componentes nem
+                              # tráfego em segundo plano: abre mais rápido e gasta menos RAM e CPU
+                              "--disable-extensions", "--disable-background-networking", "--disable-component-update",
+                              "--disable-default-apps", "--disable-breakpad",
+                              "--disable-features=Translate,msEdgeSidebar,msEdgeShopping,EdgeCollections"],
                              creationflags=subprocess.CREATE_NO_WINDOW if IS_WIN else 0)
             return True
         except OSError:

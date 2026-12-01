@@ -1,13 +1,15 @@
 {
- "versao": "v9.6",
- "zip": "https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/atualizacao/Th-Boost-v9.6-atualizacao.zip",
- "sha256": "966eaa336bac916fc2af8ce925538fa41679bc376862a13455e60158f1a026d2",
- "tamanho": 390024,
- "data": "2026-11-05",
+ "versao": "v10.0",
+ "zip": "https://github.com/thiagotriolux22026-sudo/th-boost/raw/main/download/atualizacao/Th-Boost-v10.0-atualizacao.zip",
+ "sha256": "f92dc5d648c310fa6d3e3d04d7bfef1266a61eec6aef7af3d2f23e9fa79a463d",
+ "tamanho": 399495,
+ "data": "2026-12-01",
  "novidades": [
-  "Tela da otimização com a % subindo e, no fim, “Otimizado com sucesso” com o resumo",
-  "Página do mouse nova: o mouse grande no meio, cartões dos lados e um menu próprio (Desempenho, Testes, Foto do mouse e Teclado)",
-  "Sua foto do mouse sem o fundo: o Th Boost recorta sozinho e mostra o seu mouse de verdade",
-  "Cores mais vivas: vermelho, rosa e roxo agora ficam fortes em todo o painel"
+  "Otimizar tudo agora otimiza de verdade: aplica os ajustes do Windows e mostra o antes e depois",
+  "Notebook não superaquece mais: o plano antigo que travava o processador em 100% é consertado sozinho",
+  "Aviso de freio puxado: perfil Gelado/Fresco ou limite de CPU baixo com botão para tirar",
+  "Jogos sem travadinhas: prioridade certa, placa NVIDIA lida sem abrir o nvidia-smi e painel mais leve",
+  "A limpeza não apaga mais cache útil dos navegadores, Discord e Steam (deixava tudo mais lento)",
+  "Tudo o que muda no Windows pode ser desfeito em Desfazer tudo"
  ]
 }

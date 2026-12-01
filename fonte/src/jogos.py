@@ -510,7 +510,9 @@ class JogosMixin:
                 if s.get("prioridade_ok") != len(procs):
                     for p in procs:
                         try:
-                            p.nice(psutil.HIGH_PRIORITY_CLASS)
+                            # v10: "Acima do normal" em vez de "Alta". Com Alta, o jogo roubava tempo do áudio, do
+                            # mouse, do Discord e do próprio driver de vídeo: dava estalos no som e travadinhas.
+                            p.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS)
                             self.mon.fixos.add(p.pid)
                         except (psutil.Error, OSError):
                             pass

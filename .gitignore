@@ -1,0 +1,5 @@
+# arquivo gerado pelo fonte/build.py (o que vai para o usuário fica dentro dos ZIPs em download/)
+fonte/out/*
+!fonte/out/.gitkeep
+__pycache__/
+*.pyc

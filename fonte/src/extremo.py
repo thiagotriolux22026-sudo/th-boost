@@ -197,23 +197,25 @@ def categorias():
                   [(j(L, "Microsoft", "Windows", "INetCache"),)]))
     c.append(_cat("pacotes_temp", "Temporários de apps da Loja", "temp", [(j(L, "Packages"), "*", "TempState")]))
     # --- navegadores: só o cache (cookies, senhas e histórico não são tocados) ---
-    cr = ("Cache", "Code Cache", "GPUCache", "DawnGraphiteCache", "DawnWebGPUCache")
+    # v10: só o cache de downloads (o que ocupa espaço de verdade). Os caches de shader/GPU e de código compilado
+    # ficam: apagá-los obrigava o navegador, o Discord e a Steam a recompilar tudo, e eles abriam MAIS lentos depois.
+    cr = ("Cache",)
     for ident, nome, base in (
             ("chrome", "Google Chrome", j(L, "Google", "Chrome", "User Data")),
             ("edge", "Microsoft Edge", j(L, "Microsoft", "Edge", "User Data")),
             ("brave", "Brave", j(L, "BraveSoftware", "Brave-Browser", "User Data")),
             ("vivaldi", "Vivaldi", j(L, "Vivaldi", "User Data"))):
-        pastas = _pastas_cache(base, *[("*", n) for n in cr], ("GrShaderCache",), ("ShaderCache",))
+        pastas = _pastas_cache(base, *[("*", n) for n in cr])
         c.append(_cat(ident, nome, "nav", pastas))
     for ident, nome, pasta in (("opera", "Opera", "Opera Stable"), ("opera_gx", "Opera GX", "Opera GX Stable")):
         pastas = []
         for raiz in (A, L):
-            pastas += _pastas_cache(j(raiz, "Opera Software", pasta), ("Cache",), ("Code Cache",), ("GPUCache",))
+            pastas += _pastas_cache(j(raiz, "Opera Software", pasta), ("Cache",))
         c.append(_cat(ident, nome, "nav", pastas))
     c.append(_cat("firefox", "Mozilla Firefox", "nav",
-                  _pastas_cache(j(L, "Mozilla", "Firefox", "Profiles"), ("*", "cache2"), ("*", "startupCache"))))
+                  _pastas_cache(j(L, "Mozilla", "Firefox", "Profiles"), ("*", "cache2"))))
     # --- caches de programas ---
-    el = ("Cache", "Code Cache", "GPUCache")
+    el = ("Cache",)
     pastas = []
     for nome in ("discord", "discordptb", "discordcanary"):
         pastas += _pastas_cache(j(A, nome), *[(n,) for n in el])
@@ -223,7 +225,7 @@ def categorias():
     c.append(_cat("slack", "Slack", "apps", _pastas_cache(j(A, "Slack"), *[(n,) for n in el])))
     c.append(_cat("whatsapp", "WhatsApp Desktop", "apps", _pastas_cache(j(A, "WhatsApp"), *[(n,) for n in el])))
     c.append(_cat("vscode", "Visual Studio Code", "apps",
-                  _pastas_cache(j(A, "Code"), *[(n,) for n in el + ("CachedData", "logs")])))
+                  _pastas_cache(j(A, "Code"), *[(n,) for n in el + ("logs",)])))
     c.append(_cat("steam_web", "Steam (navegador interno)", "apps", [(j(L, "Steam", "htmlcache"),)]))
     c.append(_cat("epic", "Epic Games Launcher", "apps",
                   _pastas_cache(j(L, "EpicGamesLauncher", "Saved"), ("webcache*",), ("Logs",))))
@@ -231,7 +233,8 @@ def categorias():
                   [(j(D, "NVIDIA Corporation", "Downloader"),)], admin=True))
     # --- Windows ---
     c.append(_cat("wu_download", "Atualizações já baixadas do Windows", "win",
-                  [(j(R, "SoftwareDistribution", "Download"),)], admin=True, pular_se="reinicio"))
+                  [(j(R, "SoftwareDistribution", "Download"),)], admin=True, pular_se="reinicio",
+                  dias=3))  # v10: só o que tem mais de 3 dias (não atrapalha uma atualização baixando agora)
     c.append(_cat("entrega_otimizada", "Cache da Entrega Otimizada", "win",
                   [(j(R, "ServiceProfiles", "NetworkService", "AppData", "Local", "Microsoft", "Windows",
                       "DeliveryOptimization", "Cache"),)], admin=True))
@@ -361,6 +364,18 @@ INICIO_SUPREMO = re.compile(
     r"msiafterburner ?updater|nvidia geforce experience|geforce experience)\b", re.IGNORECASE)
 
 
+# v10: o "Otimizar tudo" tira da inicialização só atualizadores e lixo de fabricante. Discord, Steam, Spotify e outros
+# apps que a pessoa usa continuam abrindo com o Windows (isso fica para a Extrema, onde ela escolhe).
+INICIO_LEVE = re.compile(
+    r"^(adobegcinvoker[\w-]*|ccxprocess|adobeaamupdater[\w-]*|adobe ?arm|itunes ?helper|ipodservice|"
+    r"googlechromeautolaunch[\w-]*|microsoftedgeautolaunch[\w-]*|ccleaner[\w ]*|sunjavaupdatesched|jusched|"
+    r"java update scheduler|cortana|yourphone|googleupdate[\w .-]*|microsoftedgeupdate[\w .-]*|cyberlink[\w .-]*|"
+    r"msiafterburner ?updater)\b", re.IGNORECASE)
+
+# Ajustes "recomendados" que o Otimizar tudo NÃO aplica sozinho: mudam a sensação de uso (a pessoa decide na página).
+OT_PULAR = frozenset({"mouse_acel"})
+
+
 def itens_inicio_dispensaveis(sup=False):
     return [i for i in listar_inicio() if i["ligado"] and (INICIO_DISPENSAVEL.match(i["nome"])
                                                            or (sup and INICIO_SUPREMO.match(i["nome"])))]
@@ -441,6 +456,13 @@ AJUSTES_PLANO_SUP = [
 ]
 
 
+# v10: processador travado em 100%, núcleos sempre acordados e turbo agressivo/"preferência desempenho" ficam só no PC de
+# mesa. Num notebook o calor sobe, a ventoinha não dá conta e o processador corta a própria velocidade.
+_SO_DESKTOP = frozenset({"893dee8e-2bef-41e0-89c6-b55d0929964c", _CPMINCORES, _CPMAXCORES,
+                         "be337238-0d82-4146-a960-4f3749d470c7", "45bcc044-d885-43e2-8605-ee0ec6e96b59",
+                         "36687f9e-e3a5-4dbf-b1dc-15eb381c6863"})
+
+
 def criar_plano_extremo(sup=False):
     """Cria (ou reaproveita) o plano 'Th Boost Extremo' (ou 'Suprema') e ativa. Devolve (ok, texto, guid, guid_anterior)."""
     planos = listar_planos()
@@ -468,15 +490,52 @@ def criar_plano_extremo(sup=False):
             return False, "Não foi possível criar o plano de energia (o Windows recusou).", None, ativo
         executar(["powercfg", "-changename", guid, nome_novo, "Criado pelo Th Boost (Otimização " + ("Suprema" if sup else "Extrema") + ")"])
     x3d = cpu_x3d_duplo()
+    notebook = tem_bateria()
     for sub, cfg, valor in AJUSTES_PLANO_EXT + (AJUSTES_PLANO_SUP if sup else []):  # o que o Windows não conhece é ignorado
         if x3d and cfg in (_CPMINCORES, _CPMAXCORES):
             continue  # Ryzen X3D de 2 blocos: o driver da AMD precisa "estacionar" núcleos para mandar o jogo ao bloco com V-Cache
+        if notebook and cfg in _SO_DESKTOP:
+            continue  # v10: em notebook isso só esquenta e o processador acaba reduzindo a velocidade (throttling)
         executar(["powercfg", "/setacvalueindex", guid, sub, cfg, str(valor)])
     cod, _ = executar(["powercfg", "/setactive", guid])
     if cod != 0:
         return False, "Plano criado, mas o Windows não deixou ativar.", guid, ativo
     return True, f"Plano “{nome_novo}” ativado (processador sempre pronto, sem economia de energia na tomada).", \
         guid, (None if ativo == guid else ativo)
+
+
+def _valor_ac(plano, sub, cfg):
+    """Valor 'na tomada' de uma configuração de um plano (os dois últimos 0x... do powercfg /qh são tomada e bateria)."""
+    cod, saida = executar(["powercfg", "/qh", plano, sub, cfg])
+    nums = re.findall(r"0x([0-9a-fA-F]{8})", saida or "")
+    return int(nums[-2], 16) if cod == 0 and len(nums) >= 2 else None
+
+
+def corrigir_plano_notebook():
+    """v10: versões antigas criaram o plano Extremo/Suprema em notebook com o processador travado em 100%, núcleos
+    sempre acordados e turbo agressivo. Isso esquenta e o processador corta a própria velocidade (o PC fica MAIS lento).
+    Aqui essas configurações voltam a ser iguais às do plano Equilibrado. Devolve um texto ('' = nada a fazer)."""
+    if not IS_WIN or not tem_bateria():
+        return ""
+    if (CONFIG.get("cpu_perfil") or {}).get("nivel") in ("fresco", "gelado"):
+        return ""  # a pessoa escolheu esfriar o PC na página Resfriamento: respeita
+    ativo = next((p for p in listar_planos() if p["ativo"]), None)
+    if not ativo or ativo["nome"].strip().lower() not in (NOME_PLANO_EXT.lower(), NOME_PLANO_SUP.lower()):
+        return ""
+    eq, sub = PLANOS_CONHECIDOS["equilibrado"][0], "54533251-82be-4824-96c1-47b60b740d00"
+    mudou = 0
+    for cfg in _SO_DESKTOP:
+        base = _valor_ac(eq, sub, cfg)
+        if base is None:
+            continue
+        if _valor_ac(ativo["guid"], sub, cfg) != base:
+            cod, _ = executar(["powercfg", "/setacvalueindex", ativo["guid"], sub, cfg, str(base)])
+            mudou += cod == 0
+    if mudou:
+        executar(["powercfg", "/setactive", ativo["guid"]])
+        return (f"Plano “{ativo['nome']}” corrigido para notebook: o processador volta a baixar a velocidade quando "
+                "não precisa, esquenta menos e não perde desempenho por calor.")
+    return ""
 
 
 def restaurar_plano(guid_extremo, guid_anterior):

@@ -29,11 +29,14 @@ PROTEGIDOS_LEVE = frozenset({
 
 # ---------------- funções de sistema ----------------
 
-def executar(cmd, timeout=20):
+def executar(cmd, timeout=20, encoding=None):
     """Roda um comando sem abrir janela. Devolve (código, saída)."""
     flags = subprocess.CREATE_NO_WINDOW if IS_WIN else 0
     try:
+        # v10: programas de console do Windows (powercfg, sc, schtasks...) escrevem na página de código OEM:
+        # lendo como "oem" os nomes com acento saem certos ("Desempenho Máximo" em vez de "Desempenho M\xa0ximo")
         r = subprocess.run(cmd, capture_output=True, text=True, errors="replace",
+                           encoding=encoding or ("oem" if IS_WIN else None),
                            timeout=timeout, creationflags=flags)
         return r.returncode, (r.stdout + r.stderr).strip()
     except (OSError, subprocess.SubprocessError) as erro:
@@ -238,7 +241,74 @@ def medir_ping(host=SERVIDOR_PING):
     return int(m.group(1)) if m else None
 
 
+class _NvmlUso(ctypes.Structure):
+    _fields_ = [("gpu", ctypes.c_uint), ("memoria", ctypes.c_uint)]
+
+
+class _NvmlMem(ctypes.Structure):
+    _fields_ = [("total", ctypes.c_ulonglong), ("livre", ctypes.c_ulonglong), ("usada", ctypes.c_ulonglong)]
+
+
+# v10: a placa NVIDIA é lida pela NVML (dentro do próprio processo, microssegundos). Antes o Th Boost abria o
+# nvidia-smi.exe a cada 1,5 s: cada abertura custa CPU, acorda a placa e causava micro-travadas nos jogos.
+# Em PC sem NVIDIA ele também tentava abrir o nvidia-smi a cada 1,5 s à toa; agora desiste depois da 1ª vez.
+_GPU = {"nv": None, "sem_nvml": False, "sem_smi": False, "limites": None, "nome": None, "smi_t": 0.0, "smi_v": None}
+
+
+def _ler_gpu_nvml():
+    if _GPU["sem_nvml"]:
+        return None
+    nv = _GPU["nv"]
+    if nv is None:
+        nv = _Nvml()
+        if not nv.abrir():
+            _GPU["sem_nvml"] = True
+            return None
+        _GPU["nv"] = nv
+        _GPU["nome"] = nv.nome()
+    uso, mem = _NvmlUso(), _NvmlMem()
+    if nv._com_dev("nvmlDeviceGetUtilizationRates", ctypes.byref(uso)) != 0:
+        return None
+    g = {"nome": _GPU["nome"], "temp": None, "uso": float(uso.gpu), "vram_usada": None, "vram_total": None,
+         "limite": None, "padrao": None, "min": None, "max": None}
+    t = nv.temperatura()
+    g["temp"] = float(t) if t is not None else None
+    if nv._com_dev("nvmlDeviceGetMemoryInfo", ctypes.byref(mem)) == 0 and mem.total:
+        g["vram_usada"], g["vram_total"] = mem.usada / 1048576, mem.total / 1048576
+    if _GPU["limites"] is None:  # limites de potência não mudam: lê uma vez só
+        _, padrao = nv.u32("nvmlDeviceGetPowerManagementDefaultLimit")
+        _, faixa = nv.u32_dois("nvmlDeviceGetPowerManagementLimitConstraints")
+        _GPU["limites"] = {"padrao": padrao / 1000 if padrao else None,
+                           "min": faixa[0] / 1000 if faixa else None, "max": faixa[1] / 1000 if faixa else None}
+    g.update(_GPU["limites"])
+    _, lim = nv.u32("nvmlDeviceGetPowerManagementLimit")
+    g["limite"] = lim / 1000 if lim else None
+    return g
+
+
 def ler_gpu():
+    """Dados da GPU NVIDIA (NVML; se não der, nvidia-smi no máximo a cada 10 s). None se não houver NVIDIA."""
+    try:
+        g = _ler_gpu_nvml()
+    except Exception:
+        g = None
+        _GPU["sem_nvml"] = True
+    if g is not None:
+        return g
+    if _GPU["sem_smi"]:
+        return None
+    agora = time.time()
+    if agora - _GPU["smi_t"] < 10:
+        return _GPU["smi_v"]
+    _GPU["smi_t"] = agora
+    if not shutil.which("nvidia-smi"):
+        _GPU["sem_smi"] = True
+        return None
+    _GPU["smi_v"] = _ler_gpu_smi()
+    return _GPU["smi_v"]
+
+
+def _ler_gpu_smi():
     """Dados da GPU NVIDIA pelo nvidia-smi. Devolve None se não houver."""
     campos = ("name,temperature.gpu,utilization.gpu,memory.used,memory.total,"
               "power.limit,power.default_limit,power.min_limit,power.max_limit")
@@ -299,7 +369,18 @@ def pasta_do_programa():
     return os.path.dirname(os.path.abspath(__file__))
 
 
+_PM_CACHE = {"t": 0.0, "v": None}
+
+
 def caminho_presentmon():
+    """v10: a tela pergunta isso a cada segundo; a resposta fica guardada por 5 s (antes vasculhava as pastas toda vez)."""
+    agora = time.time()
+    if agora - _PM_CACHE["t"] > 5 or (_PM_CACHE["v"] and not os.path.isfile(_PM_CACHE["v"])):
+        _PM_CACHE["v"], _PM_CACHE["t"] = _procurar_presentmon(), agora
+    return _PM_CACHE["v"]
+
+
+def _procurar_presentmon():
     """Procura o PresentMon na pasta do programa, na pasta atual e no PATH. v9.1: aceita o nome do download
     (PresentMon-2.3.0-x64.exe) além de PresentMon.exe."""
     for pasta in (pasta_do_programa(), os.getcwd()):
@@ -594,7 +675,7 @@ class Monitor(threading.Thread):
                 self.forcar = False
                 ultimo_prio = agora
                 self.aplicar_prioridades(self.modo_leve)
-            time.sleep(1.0 if self.ocioso else 0.4)
+            time.sleep(1.0 if self.ocioso else 0.5)
 
     def ligar_fps(self, ligar):
         self.dados["fps_erro"] = ""

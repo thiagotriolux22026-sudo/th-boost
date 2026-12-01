@@ -67,6 +67,9 @@ class _Nvml:
         "nvmlDeviceGetMemClkVfOffset": [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)],
         "nvmlDeviceSetMemClkVfOffset": [ctypes.c_void_p, ctypes.c_int],
         "nvmlDeviceGetMemClkMinMaxVfOffset": [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)],
+        # v10: leitura leve do uso da placa e da VRAM (substitui abrir o nvidia-smi.exe a cada 1,5 s)
+        "nvmlDeviceGetUtilizationRates": [ctypes.c_void_p, ctypes.c_void_p],
+        "nvmlDeviceGetMemoryInfo": [ctypes.c_void_p, ctypes.c_void_p],
     }
 
     def __init__(self):

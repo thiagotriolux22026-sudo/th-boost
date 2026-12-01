@@ -23,7 +23,7 @@ function tom(h){if(!TEMA_TR||typeof h!=='string'||!/^#[0-9a-f]{6}$/i.test(h))ret
  var g2=function(c){c=Math.min(1,Math.max(0,c));c=c<=0.0031308?c*12.92:1.055*Math.pow(c,1/2.4)-0.055;return ('0'+Math.round(c*255).toString(16)).slice(-2)};
  return '#'+g2(4.0767416621*l3-3.3077115913*m3+0.2309699292*s3)+g2(-1.2684380046*l3+2.6097574011*m3-0.3413193965*s3)+g2(-0.0041960863*l3-0.7034186147*m3+1.7076147010*s3)}
 /* modo leve: aplicado antes da primeira pintura (1 = ligado, 0 = desligado, a = ligado sozinho) */
-(function(){try{var v=localStorage.getItem('thboost-leve'),n=navigator,fraco=(n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=4||(matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);if(v==='1'||v==='a'||(v===null&&fraco))document.documentElement.classList.add('leve')}catch(e){}})()
+(function(){try{var v=localStorage.getItem('thboost-leve'),n=navigator,fraco=(n.hardwareConcurrency||8)<=2;if(v==='1'||((v==='a'||v===null)&&fraco))document.documentElement.classList.add('leve')}catch(e){}})()
 </script>
 <style>
 @property --led{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -1085,6 +1085,40 @@ html.leve .atu-not,html.leve .atu-card{animation:none}html.leve .atu-not{-webkit
  background:linear-gradient(90deg,oklch(.64 .17 76.9deg),oklch(.64 .17 121.9deg),oklch(.64 .17 166.9deg),oklch(.64 .17 211.9deg),oklch(.64 .17 256.9deg),oklch(.64 .17 301.9deg),oklch(.64 .17 346.9deg),oklch(.64 .17 31.9deg),oklch(.64 .17 76.9deg))}
 #p-cores input.tmr::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--r);box-shadow:0 2px 10px rgba(0,0,0,.5)}
 #p-cores input.tmr:focus-visible{box-shadow:0 0 0 3px var(--r3)}
+
+/* v10: aviso de freios do processador */
+.freio{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:16px;padding:16px 20px;border-radius:18px;
+ border:1px solid rgba(245,158,11,.55);background:radial-gradient(420px 160px at 0% 0%,rgba(245,158,11,.22),transparent 70%),linear-gradient(180deg,#1d1608,#120d05);
+ box-shadow:0 18px 40px -26px rgba(245,158,11,.8);animation:freioEntra .5s var(--ease) both}
+.freio[hidden]{display:none}
+.freio .fi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(245,158,11,.16);color:#fbbf24}
+.freio .fi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.freio b{display:block;font-size:15px;color:#fde68a;margin-bottom:4px}
+.freio ul{margin:0;padding-left:18px;color:#e7d3a6;font-size:12.5px;line-height:1.55}
+.freio .bt.p{background:linear-gradient(135deg,#f59e0b,#d97706 60%,#b45309);box-shadow:0 14px 30px -12px rgba(245,158,11,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+html:not(.leve) .freio .fi{animation:freioPulso 2.2s ease-in-out infinite}
+@keyframes freioEntra{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes freioPulso{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+@media (max-width:760px){.freio{grid-template-columns:auto 1fr}.freio .bt{grid-column:1/-1}}
+/* v10: números do resultado entram um a um */
+html:not(.leve) #otm.fim .ochip{animation:chipEntra .55s var(--ease) both}
+html:not(.leve) #otm.fim .ochip:nth-child(2){animation-delay:.08s}html:not(.leve) #otm.fim .ochip:nth-child(3){animation-delay:.16s}html:not(.leve) #otm.fim .ochip:nth-child(4){animation-delay:.24s}
+@keyframes chipEntra{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+#otm .ochip b{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.freio,html:not(.leve) .freio .fi,html:not(.leve) #otm.fim .ochip{animation:none}}
+
+/* v9.7: acabamento de navegação e revelação suave durante a rolagem */
+.pg .fx-scroll{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .58s var(--ease),transform .68s var(--ease);will-change:opacity,transform}
+.pg.saindo{display:block;z-index:2;pointer-events:none;animation:paginaSai .27s var(--ease) both}
+@keyframes paginaSai{to{opacity:0;transform:translateX(-14px) scale(.992)}}
+.pg .fx-scroll.fx-visivel{opacity:1;transform:translateY(0) scale(1)}
+.pg .fx-scroll.fx-fora{opacity:0;transform:translateY(18px) scale(.988)}
+.it{transition:color .2s,background .2s,transform .24s var(--ease),box-shadow .24s var(--ease)}
+.it:active{transform:translateX(3px) scale(.985)}
+.it:hover{transform:translateX(2px)}
+.pg{scroll-behavior:smooth;overscroll-behavior:contain}
+@media (prefers-reduced-motion:reduce){.pg.saindo{animation:none;opacity:0}.pg .fx-scroll,.pg .fx-scroll.fx-visivel,.pg .fx-scroll.fx-fora{opacity:1;transform:none;transition:none}.pg{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -1120,6 +1154,11 @@ html.leve .atu-not,html.leve .atu-card{animation:none}html.leve .atu-not{-webkit
 
       <!-- INÍCIO -->
       <section class="pg" id="p-inicio">
+        <div class="freio" id="freio" role="alert" hidden>
+          <span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>
+          <div><b>Seu processador está com o freio puxado</b><ul id="freioL"></ul></div>
+          <button class="bt p" data-a="tirar_freios"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Tirar os freios</span></button>
+        </div>
         <div class="hero" style="--i:0">
           <i class="feixe"></i>
           <div class="emb" id="embHero"></div>
@@ -1146,7 +1185,7 @@ html.leve .atu-not,html.leve .atu-card{animation:none}html.leve .atu-not{-webkit
         <div class="grade gA" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
           <div class="cd led" style="--i:0">
             <h3>Otimização completa</h3>
-            <p>Limpa temporários, navegadores, caches de programas e lixo do Windows, libera a memória se ela estiver apertada, ativa o plano Alto desempenho (se você não escolheu um perfil de processador) e limpa o DNS. A lixeira não é esvaziada, nada é desinstalado e senhas e históricos ficam como estão.</p>
+            <p>Aplica de verdade os ajustes seguros do Windows (Game DVR, telemetria, anúncios, efeitos pesados, serviços inúteis), fecha o que roda escondido à toa, tira atualizadores da inicialização, apaga temporários e lixo do Windows, tira os freios do processador e acerta a energia (no notebook, sem superaquecer). No fim mostra o antes e depois. O cache dos navegadores não é apagado (isso só deixava tudo mais lento), nada é desinstalado e dá para desfazer tudo na página da Otimização Extrema.</p>
             <div class="passos" id="passos"></div>
             <div class="otlib"><span>Lixo apagado nesta rodada</span><b id="otMb">0 MB</b></div>
             <div class="linha" style="margin-top:20px"><button class="bt p grande" data-a="otimizar_tudo" id="otBt"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Otimizar tudo</span></button></div>
@@ -1558,19 +1597,58 @@ let GRFECHA={};try{GRFECHA=JSON.parse(localStorage.getItem('thboost-grupos')||'{
 function posPil(){const b=$('.it.on'),p=$('#pil');if(!b)return;p.style.opacity=b.offsetParent?1:0;if(!b.offsetParent)return;const m=$('#menu').getBoundingClientRect(),r=b.getBoundingClientRect();p.style.height=r.height+'px';p.style.transform=`translate(0,${r.top-m.top}px)`}
 function grupoAlternar(g,fechar){const nome=g.dataset.gr,f=fechar===undefined?!g.classList.contains('fecha'):fechar,it=$(`.itens[data-grp="${nome}"]`);g.classList.toggle('fecha',f);if(it)it.classList.toggle('fecha',f);GRFECHA[nome]=f;try{localStorage.setItem('thboost-grupos',JSON.stringify(GRFECHA))}catch(e){}posPil()}
 (function(){const nv=$('.nv');if(!nv)return;nv.addEventListener('focusin',e=>{let v=false;try{v=e.target.matches(':focus-visible')}catch(x){}if(v)nv.classList.add('kb')});nv.addEventListener('focusout',e=>{if(!nv.contains(e.relatedTarget))nv.classList.remove('kb')});nv.addEventListener('pointerdown',()=>nv.classList.remove('kb'))})(); /* v8.9: Tab no teclado abre o menu cheio */
-$('#menu').addEventListener('click',e=>{const g=e.target.closest('.gp');if(g)return grupoAlternar(g);const b=e.target.closest('.it');if(b)ir(b.dataset.p)});
+/* v9.7: efeitos sonoros curtos, sem arquivos externos; o primeiro clique libera o áudio no navegador. */
+let UI_AUDIO=null;
+function somUI(tipo){
+ try{
+  
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!UI_AUDIO)UI_AUDIO=new AC();
+  const ctx=UI_AUDIO;if(ctx.state==='suspended')ctx.resume();
+  const agora=ctx.currentTime;
+  const nota=(freq,inicio,dur,volume,forma)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=forma||'sine';o.frequency.setValueAtTime(freq,agora+inicio);g.gain.setValueAtTime(.0001,agora+inicio);g.gain.exponentialRampToValueAtTime(volume,agora+inicio+.012);g.gain.exponentialRampToValueAtTime(.0001,agora+inicio+dur);o.connect(g);g.connect(ctx.destination);o.start(agora+inicio);o.stop(agora+inicio+dur+.02)};
+  if(tipo==='success'){
+   /* pequeno acorde ascendente: um “plim” limpo, sem ser estridente */
+   nota(659.25,0,.24,.075,'sine');nota(830.61,.075,.30,.065,'sine');nota(987.77,.15,.42,.055,'sine');
+  }else{
+   /* clique digital discreto */
+   nota(1050,0,.045,.028,'triangle');nota(720,.012,.055,.012,'sine');
+  }
+ }catch(_){/* áudio é opcional: nunca pode interromper a navegação */}
+}
+function prepararRevelacao(pagina){
+ if(!pagina)return;
+ const itens=[...pagina.querySelectorAll('.cd,.tile,.jc,.ph,.hero')].filter(el=>!el.parentElement.closest('.cd'));
+ itens.forEach(el=>{el.classList.add('fx-scroll');el.classList.remove('fx-visivel','fx-fora')});
+ if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){itens.forEach(el=>el.classList.add('fx-visivel'));return}
+ if(pagina._fxObs)pagina._fxObs.disconnect();
+ const obs=new IntersectionObserver((entries)=>entries.forEach(entry=>{
+  /* Revela ao entrar na área visível e prepara novamente ao sair: funciona ao rolar para baixo e para cima. */
+  if(entry.isIntersecting){entry.target.classList.add('fx-visivel');entry.target.classList.remove('fx-fora')}
+  else{entry.target.classList.remove('fx-visivel');entry.target.classList.add('fx-fora')}
+ }),{root:pagina,rootMargin:'-2% 0px -4% 0px',threshold:0.02});
+ pagina._fxObs=obs;itens.forEach(el=>obs.observe(el));
+}
+document.addEventListener('pointerdown',()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!UI_AUDIO){UI_AUDIO=new AC();if(UI_AUDIO.state==='suspended')UI_AUDIO.resume()}}catch(_){}},{once:true,capture:true});
+$('#menu').addEventListener('click',e=>{const g=e.target.closest('.gp');if(g){somUI('click');return grupoAlternar(g)}const b=e.target.closest('.it');if(b){somUI('click');ir(b.dataset.p)}});
 $('#menu').addEventListener('keydown',e=>{const g=e.target.closest('.gp');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();grupoAlternar(g)}});
 
 let atual=null;
 function ir(k){
- if(k===atual)return;atual=k;
+ if(k===atual)return;
+ const anterior=atual?$('#p-'+atual):null;atual=k;
  const bt=$(`.it[data-p="${k}"]`);if(bt){const it=bt.closest('.itens');if(it&&it.classList.contains('fecha')){const g=$(`.gp[data-gr="${it.dataset.grp}"]`);if(g)grupoAlternar(g,false)}}
  $$('.it').forEach(b=>b.classList.toggle('on',b.dataset.p===k));posPil();
  const P=PAGS.find(p=>p[0]===k);$('#tit').textContent=P[1];$('#sub').textContent=P[2];
- $$('.pg').forEach(s=>{s.classList.remove('on','ent')});
- const s=$('#p-'+k);s.classList.add('on');s.scrollTop=0;void s.offsetWidth;s.classList.add('ent');
+ $$('.pg').forEach(pg=>{
+  if(pg===anterior&&pg.classList.contains('on')){
+   clearTimeout(pg._saiTimer);pg.classList.remove('ent');pg.classList.add('saindo');
+   pg._saiTimer=setTimeout(()=>pg.classList.remove('on','saindo'),270);
+  }else if(pg!==anterior)pg.classList.remove('on','ent','saindo');
+ });
+ const s=$('#p-'+k);clearTimeout(s._saiTimer);s.classList.remove('saindo');s.classList.add('on');s.scrollTop=0;void s.offsetWidth;s.classList.add('ent');
  [...s.children].forEach((c,i)=>{if(!c.style.getPropertyValue('--i'))c.style.setProperty('--i',i)});
- if(S)atualizar(S);desenharGraficos();entrarPagina(k);
+ if(S)atualizar(S);desenharGraficos();prepararRevelacao(s);entrarPagina(k);
  try{sessionStorage.setItem('thboost-pag',k)}catch(e){}
 }
 addEventListener('resize',()=>{posPil();desenharGraficos()});
@@ -1640,11 +1718,19 @@ function otmAtualiza(s){const f=otmFonte(s),m=$('#otm');
   if(!OTM.escondido)m.classList.add('on');otmAnima();return}
  if(OTM.fase==='run'){const t=OTM.tipo;OTM.fase='fim';otmFim(t,t==='ext'?s.ext:t==='pre'?s.pre:s.otim)}}
 function otmFim(t,e){const m=$('#otm'),ps=e.passos||[],n=ps.length,ok=ps.filter(p=>p.estado==='ok').length,erros=ps.filter(p=>p.estado==='erro').length,parou=ps.some(p=>p.texto==='Interrompido'),r=e.resumo||{};
+ if(!parou&&!erros)somUI('success');
  const gbt=(v)=>'+'+(Math.round((v||0)*10)/10).toFixed(1).replace('.',',')+' GB';
  let tit='OTIMIZADO COM SUCESSO',txt,ch;
  if(t==='ext'){txt=r.reiniciar?'Reinicie o PC para terminar de aplicar tudo. Se quiser voltar atrás, use “Desfazer tudo” na página da Otimização Extrema.':'Seu PC está no modo de desempenho máximo. Se quiser voltar atrás, use “Desfazer tudo” na página da Otimização Extrema.';ch=[[fmtMB(r.limpo_mb||e.mb||0),'liberados'],[String(r.ajustes||0),'ajustes feitos'],[String(r.inicio||0),'fora da inicialização']]}
  else if(t==='pre'){txt=(r.jogo?`Pode jogar ${r.jogo}. `:'Pode jogar. ')+'Quando você terminar a sessão, tudo volta ao normal.';ch=[[String((r.fechados||[]).length),'programas fechados'],[gbt(r.ram_gb),'de RAM livre'],[`${ok}/${n}`,'passos feitos']]}
- else{txt='Seu PC está mais leve: lixo apagado, memória liberada e energia no modo certo.';ch=[[fmtMB(e.mb||0),'de lixo apagado'],[`${ok}/${n}`,'passos feitos']]}
+ else{/* v10: resultado real, medido antes e depois */
+   const pr=r.processos||[],rl=r.ram_livre||[],dp=(pr[0]!=null&&pr[1]!=null)?pr[0]-pr[1]:0;
+   txt=(r.ajustes?`${r.ajustes} ajuste${r.ajustes>1?'s':''} do Windows aplicado${r.ajustes>1?'s':''} de verdade`:'Os ajustes do Windows já estavam certos')
+    +(r.inicio?`, ${r.inicio} programa${r.inicio>1?'s':''} fora da inicialização`:'')+(dp>0?` e ${dp} processo${dp>1?'s':''} a menos rodando`:'')+'.'
+    +(r.reiniciar?' Alguns ajustes valem por completo depois de reiniciar o PC.':'')+' Para voltar atrás: “Desfazer tudo” na Otimização Extrema.';
+   ch=[[String((r.ajustes||0)+(r.ajustes_ja||0)),'ajustes ativos'],[fmtMB(r.limpo_mb!=null?r.limpo_mb:(e.mb||0)),'de lixo apagado']];
+   if(pr[0]!=null&&pr[1]!=null)ch.push([`${pr[0]} → ${pr[1]}`,'processos']);
+   if(rl[1]!=null)ch.push([(Math.round(rl[1]*10)/10).toFixed(1).replace('.',',')+' GB','de RAM livre'])}
  if(parou){tit='OTIMIZAÇÃO INTERROMPIDA';txt='Parei no meio, como você pediu. O que já foi feito continua valendo.'}
  else if(erros)txt+=` ${erros===1?'1 passo não deu certo':erros+' passos não deram certo'}: veja os detalhes na página.`;
  $('#otmFT').textContent=tit;$('#otmFP').textContent=txt;$('#otmCh').innerHTML=ch.map(c=>`<div class="ochip"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
@@ -1799,7 +1885,10 @@ function atualizar(s){
  $('#heroEst').textContent=o.ativo?o.passo:'Pronto para otimizar';
  ['heroBt','otBt'].forEach(id=>{const b=$('#'+id);b.disabled=o.ativo;b.querySelector('span').textContent=o.ativo?'Otimizando...':(id==='heroBt'?'Começar otimização':'Otimizar tudo')});
  if(o0.passos&&o0.passos.length){const sg=JSON.stringify(o0.passos);if($('#passos').dataset.s!==sg){$('#passos').dataset.s=sg;$('#passos').innerHTML=o0.passos.map(p=>`<div class="ps ${p.estado}"><span class="pi">${ico('check')}</span><div><b>${esc(p.nome)}</b><small>${esc(p.texto||(p.estado==='rodando'?'Em andamento...':'Aguardando'))}</small></div>${p.mb>=0.1?`<span class="mb">${fmtMB(p.mb)}</span>`:''}</div>`).join('')}tween($('#otMb'),o0.mb||0,fmtMB)}
- else if(!$('#passos').dataset.v){$('#passos').dataset.v=1;$('#passos').innerHTML=['Limpar temporários','Limpar os navegadores','Limpar caches de programas','Limpeza do Windows','Liberar a RAM','Plano de energia','Limpar o DNS'].map(n=>`<div class="ps"><span class="pi">${ico('check')}</span><div><b>${n}</b><small>Aguardando</small></div></div>`).join('')}
+ else if(!$('#passos').dataset.v){$('#passos').dataset.v=1;$('#passos').innerHTML=['Ponto de restauração','Fechando o que roda escondido à toa','Ajustes de desempenho do Windows','Tirando atualizadores da inicialização','Apagando arquivos temporários','Lixo do Windows (relatórios, despejos, atualizações)','Memória RAM','Tirando os freios do processador','Energia no modo certo','Limpando o cache de DNS'].map(n=>`<div class="ps"><span class="pi">${ico('check')}</span><div><b>${n}</b><small>Aguardando</small></div></div>`).join('')}
+ {/* v10: aviso de freios (perfil Fresco/Gelado ou limite de CPU baixo esquecidos ligados) */
+  const fr=s.freios||[],fb=$('#freio'),sg=JSON.stringify(fr);
+  if(fb&&fb.dataset.s!==sg){fb.dataset.s=sg;fb.hidden=!fr.length;$('#freioL').innerHTML=fr.map(f=>`<li>${esc(f.texto)}</li>`).join('')}}
  otmAtualiza(s);
  /* histórico */
  const hs=s.hist.map(h=>h.id).join(',');if($('#hist').dataset.s!==hs){$('#hist').dataset.s=hs;$('#hist').innerHTML=s.hist.length?s.hist.map(h=>`<div class="hi"><time>${h.h}</time><span>${esc(h.t)}</span></div>`).join(''):'<div class="vz" style="padding:24px"><span>Nenhuma ação ainda. Clique em um botão para começar.</span></div>'}

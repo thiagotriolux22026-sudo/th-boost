@@ -436,6 +436,7 @@ class OverlayMixin:
                 self.pm = {"estado": "erro", "pct": 0, "erro": f"O contador de FPS não foi instalado: {motivo}."}
                 return self.msg(self.pm["erro"])
             self.pm = {"estado": "ok", "pct": 100, "erro": ""}
+            _PM_CACHE["t"] = 0.0  # v10: procura de novo na hora (o caminho fica guardado por 5 s)
             self.mon.dados["fps_erro"] = ""
             self.msg("Contador de FPS instalado (PresentMon oficial, conferido). Pronto para usar.")
             self.fps_contador_ajusta()

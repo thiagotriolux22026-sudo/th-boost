@@ -683,7 +683,7 @@ def _montar_catalogo():
           sup=True, nota="Vale ao entrar de novo no Windows."),
         AjusteMemoriaComprimida("mmagent", "windows", "Compressão de memória desligada",
                                 "Com 16 GB de RAM ou mais, o Windows não precisa comprimir a memória, e o processador fica livre para o jogo. Só aparece em PCs com bastante memória.",
-                                sup=True, nota="Vale depois de reiniciar o PC."),
+                                risco="medio", nota="Vale depois de reiniciar o PC. Quando a RAM enche, o PC passa a usar mais o disco."),
         R("widgets", "windows", "Widgets e Chat da barra de tarefas desligados",
           "Tira os Widgets (clima e notícias) e o ícone de Chat, que mantêm processos rodando. Só tem efeito no Windows 11.",
           [("HKCU", r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarDa", "dword", 0, 1),
@@ -763,7 +763,7 @@ def _montar_catalogo():
         S("svc_usuario", "servicos", "Serviços por usuário (contas, contatos e sincronização)",
           "O Windows cria uma cópia de vários serviços para cada usuário (sincronização de contas, contatos, mensagens e dispositivos conectados), e cada cópia vira um processo. Desligados, o app Email e Calendário do Windows deixa de sincronizar sozinho, e param também o Vincular ao Celular, o Compartilhamento por Proximidade e a gravação de clipes pela Game Bar.",
           ["OneSyncSvc", "CDPUserSvc", "CDPSvc", "UnistoreSvc", "UserDataSvc", "PimIndexMaintenanceSvc", "MessagingService", "BcastDVRUserService"],
-          padroes={"OneSyncSvc": (2, None), "CDPUserSvc": (2, None), "CDPSvc": (2, None)}, sup=True,
+          padroes={"OneSyncSvc": (2, None), "CDPUserSvc": (2, None), "CDPSvc": (2, None)}, sup=True, risco="medio",
           nota="Os processos por usuário só somem depois de reiniciar o PC."),
         S("svc_ssdp", "servicos", "Descoberta de aparelhos na rede (SSDP e UPnP)",
           "Faz o PC procurar e anunciar TVs, caixas de som e impressoras na rede. Desligado, a internet funciona igual; só deixa de aparecer para aparelhos que usam DLNA ou UPnP.",
@@ -860,7 +860,7 @@ def _montar_catalogo():
           "Tira o limite que o Windows coloca na rede enquanto toca áudio ou vídeo. Só muda algo em downloads muito rápidos com música tocando; "
           "não melhora o ping.",
           [("HKLM", SP, "NetworkThrottlingIndex", "dword", 0xFFFFFFFF, 10),
-           ("HKLM", SP, "SystemResponsiveness", "dword", 0, 20)], ext=True),
+           ("HKLM", SP, "SystemResponsiveness", "dword", 10, 20)]),  # v10: 0 dava estalos no áudio; e saiu da Extrema
         AjusteNagle("rede_nagle", "rede", "Sem atraso de confirmação no TCP (Nagle)",
                     "Faz o Windows confirmar pacotes TCP na hora. Só ajuda em jogos que usam TCP (alguns MMOs e jogos antigos); "
                     "a maioria dos jogos online usa UDP e o ping não muda.", ext=True),
